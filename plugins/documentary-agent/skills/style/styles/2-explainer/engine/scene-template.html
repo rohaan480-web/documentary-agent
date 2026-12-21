@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="geo/world.js"></script>
+<script src="build/env.js"></script>
+<script src="doc-kit.js"></script>
+<script src="explainer-kit.js"></script>
+<script>
+/* STYLE 2 — EXPLAINER demo: "How Dubai got rich". 9-part structure: cold open → question → background → data →
+   contrast → analogy → summary → both sides → ask. Male voice, no echo. Presenter = UGC placeholder. */
+const CONFIG = { corners: null, film: false, palette: { HYPE: '#3cb8ff' } };
+const ASSETS = { port: 'img/Port_of_Jebel_Ali.jpg', palm: 'img/Palm_Jumeirah.jpg' };
+const MX = 60, MY = 330, MWID = 960;                                  // world map placement
+const DXB = () => mapPt(MX, MY, MWID, 55.27, 25.2), AUH = () => mapPt(MX, MY, MWID, 54.37, 24.45);
+
+// 1. COLD OPEN — map dives into the Gulf, pin drops on Dubai
+function shotCold() {
+  bgDeep(); const [dx, dy] = DXB();
+  const z = eIO(seg(T, .4, wt(1, 'dubai') + .2));
+  ctx.save(); cam(lerp(W / 2, dx, z), lerp(700, dy, z), lerp(1, 5.5, z), W / 2, lerp(700, 860, z));
+  worldMap(MX, MY, MWID, { dots: 0, glow: seg(T, wt(1, 'coast'), wt(1, 'coast') + .5), highlight: ['United Arab Emirates'] });
+  ctx.restore();
+  labelBox('AUGUST 1966', W / 2, 260, { at: .1, bg: RED, size: 70 });
+  if (z > .98) { pin(W / 2, 860, wt(1, 'dubai') - .05, 'DUBAI', RED, 1.2); }
+  labelBox('OIL STRUCK OFFSHORE', W / 2, 1180, { at: wt(1, 'strikes') - .05, bg: YEL, color: INK, size: 62 });
+  bold('A SMALL TRADING TOWN', W / 2, 1310, { at: wt(1, 'small') - .05, size: 56 });
+  sourceTag('FATEH FIELD · CONTINENTAL OIL · 1966', wt(1, 'strikes'));
+}
+
+// 2. TODAY — skyline + population
+function shotToday() {
+  fillAll('#000'); photo('palm', seg(T, P(2).s - .4, P(3).s), { z0: 1.0, z1: 1.2, fx: .5, fy: .5 }); shade(.6, .15, .7);
+  labelBox('TODAY', W / 2, 300, { at: P(2).s - .05, bg: RED, size: 64 });
+  bigNum(4.58, W / 2, 520, wt(2, 'four') - .1, wte(2, 'million') + .05, { prefix: '', suffix: 'M', decimals: 2, size: 220 });
+  labelBox('PEOPLE LIVE HERE', W / 2, 690, { at: wt(2, 'people') - .1, bg: YEL, color: INK, size: 60 });
+  sourceTag('DUBAI DATA & STATISTICS ESTABLISHMENT · END OF 2025', wt(2, 'people'), 790);
+}
+
+// 3. THE STRANGE PART + THE QUESTION — presenter punch-in
+function shotTwist() {
+  bgTwist();
+  const pz = 1.35 + .25 * eOutQ(seg(T, wt(3, 'oil') - .1, wt(3, 'oil') + .15));
+  presenter(W / 2, H + 260, pz, { at: P(3).s - .3 });
+  const o = P(4).s - .25;
+  bold("BUT HERE'S THE", W / 2, 420, { at: wt(3, 'but') - .05, size: 84, outAt: o });
+  labelBox('STRANGE PART', W / 2, 550, { at: wt(3, 'strange') - .05, bg: YEL, color: INK, size: 80, outAt: o });
+  labelBox('OIL IS NOW A TINY PART', W / 2, 690, { at: wt(3, 'oil') - .1, bg: RED, size: 64, outAt: o });
+  labelBox('OF ITS ECONOMY', W / 2, 800, { at: wt(3, 'economy') - .1, bg: RED, size: 64, outAt: o });
+  bold('SO HOW DID DUBAI', W / 2, 460, { at: P(4).s - .05, size: 84 });
+  labelBox('GET SO RICH?', W / 2, 610, { at: wt(4, 'rich') - .15, bg: YEL, color: INK, size: 120 });
+}
+
+// 4. CHAPTER CARD
+function shotChapter() {
+  bgDeep(); gridLines(.06);
+  soft('CHAPTER 1', W / 2, 780, { at: P(5).s - .1, size: 34, f: BOLD, weight: 700, color: 'rgba(255,255,255,.6)', base: 8 });
+  labelBox("LET'S GO BACK", W / 2, 920, { at: P(5).s - .05, bg: YEL, color: INK, size: 110 });
+  bigNum(1966, W / 2, 1140, P(5).s, P(5).e + .2, { size: 90, color: 'rgba(255,255,255,.55)' });
+}
+
+// 5. THE RULERS KNEW — oil gauge drains
+function shotRulers() {
+  bgDeep();
+  bold("DUBAI'S RULERS KNEW", W / 2, 560, { at: P(6).s - .05, size: 70 });
+  const d = eIO(seg(T, wt(6, 'oil'), P(6).e + .3));
+  if (T > wt(6, 'oil') - .2) gauge('OIL RESERVES', 140, 820, 800, 1 - .8 * d, '#ffd54a');
+  labelBox("IT WON'T LAST FOREVER", W / 2, 1060, { at: wt(6, 'last') - .1, bg: RED, size: 72 });
+}
+
+// 6. TIMELINE — 1979 port, 1985 airline, 2024 airport (camera scrolls down a vertical timeline)
+const TL = [
+  { y: 640, year: '1979', key: 'port', cap: 'JEBEL ALI PORT', sub: 'BIGGEST IN THE MIDDLE EAST', at: () => wt(7, 'nineteen') - .1 },
+  { y: 1560, year: '1985', key: 'route', cap: 'EMIRATES AIRLINE', sub: 'FIRST FLIGHT: DUBAI TO KARACHI, OCT 1985', at: () => wt(8, 'nineteen') - .1 },
+  { y: 2480, year: '2024', key: 'airport', cap: 'INTERNATIONAL PASSENGERS', sub: 'DUBAI AIRPORT · #1 ON EARTH', at: () => wt(9, 'twenty') - .1 },
+];
+function shotTimeline() {
+  bgDeep(); gridLines(.04);
+  let f = 0; for (let i = 1; i < TL.length; i++) f += eIOexp(seg(T, TL[i].at() - .35, TL[i].at() + .05));
+  const camY = lerp(TL[0].y, TL[2].y, f / 2) - 860 + 80;
+  ctx.save(); ctx.translate(0, -camY + 0);
+  const lineP = seg(T, P(7).s - .2, P(10).s); ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(118, 300, 6, 2600);
+  ctx.fillStyle = YEL; ctx.fillRect(118, 300, 6, 2600 * eOut(lineP));
+  TL.forEach((it, i) => { const at = it.at(); if (T < at - .2) return;
+    ctx.save(); ctx.fillStyle = YEL; ctx.beginPath(); ctx.arc(121, it.y - 300, 20 * eBack(seg(T, at, at + .3)), 0, 7); ctx.fill(); ctx.restore();
+    labelBox(it.year, 300, it.y - 300, { at, bg: YEL, color: INK, size: 70, rot: 0 });
+    if (it.key === 'route') {
+      const bx = 190, by = it.y - 220, bw = 820, bh = 500, p = seg(T, at, at + .3);
+      ctx.save(); ctx.globalAlpha *= clamp(p * 3); ctx.fillStyle = '#0b1530'; ctx.fillRect(bx, by, bw, bh); ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip();
+      const [dx0, dy0] = geo(55.27, 25.2), [kx0, ky0] = geo(67.0, 24.86), cxm = (dx0 + kx0) / 2, cym = (dy0 + ky0) / 2, zz = 13;
+      ctx.save(); ctx.translate(bx + bw / 2, by + bh / 2); ctx.scale(zz, zz); ctx.translate(-cxm, -cym);
+      WORLD.forEach(c => { if (!['United Arab Emirates', 'Pakistan', 'Oman', 'Iran', 'Saudi Arabia', 'Afghanistan', 'India', 'Qatar'].includes(c.n)) return; c.p.forEach(pl => { ctx.beginPath(); for (let k = 0; k < pl.length; k += 2) k ? ctx.lineTo(pl[k], pl[k + 1]) : ctx.moveTo(pl[k], pl[k + 1]); ctx.closePath();
+        ctx.fillStyle = c.n === 'United Arab Emirates' ? 'rgba(60,184,255,.55)' : c.n === 'Pakistan' ? 'rgba(255,213,74,.35)' : '#1c2a4a'; ctx.fill(); ctx.lineWidth = 1.5 / zz; ctx.strokeStyle = '#33507f'; ctx.stroke(); }); });
+      ctx.restore();
+      const sx = (x, y) => [bx + bw / 2 + (x - cxm) * zz, by + bh / 2 + (y - cym) * zz], [ax1, ay1] = sx(dx0, dy0), [ax2, ay2] = sx(kx0, ky0);
+      arc(ax1, ay1, ax2, ay2, at + .3, .8, '#ffd54a', .35);
+      ctx.restore(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 3; ctx.strokeRect(bx, by, bw, bh);
+      pin(ax1, ay1, at + .2, 'DUBAI', RED, .7); pin(ax2, ay2, at + 1.0, 'KARACHI', '#8b95a8', .7);
+    }
+    else if (it.key === 'airport') bigNum(92.3, 600, it.y + 30, wt(9, 'ninety') - .1, wte(9, 'million') + .05, { suffix: 'M', decimals: 1, size: 230, color: '#ffd54a' });
+    else card(it.key, 600, it.y + 30, 820, i % 2 ? .015 : -.015, at + .1);
+    labelBox(it.cap, 600, it.y + 330, { at: at + .35, bg: RED, size: i === 2 ? 46 : 56 });
+    soft(it.sub, 600, it.y + 420, { at: at + .5, size: 34, f: BOLD, weight: 800, color: '#fff', base: 2 });
+  });
+  ctx.restore();
+  sourceTag('JEBEL ALI OPENED 26 FEB 1979 · EMIRATES FOUNDED 1985 · ACI 2024', P(7).s + .5);
+}
+
+// 7. ZERO INCOME TAX — routes from around the world fly into Dubai
+const FROM = [[-0.1, 51.5], [-74, 40.7], [72.9, 19.1], [121.5, 31.2], [2.35, 48.85], [37.6, 55.75], [151.2, -33.9], [31.2, 30.0], [67.0, 24.9], [103.8, 1.35]];
+function shotTax() {
+  bgDeep();
+  ctx.save(); cam(W / 2, 700, lerp(1.0, 1.15, seg(T, P(10).s, P(11).s)));
+  worldMap(MX, MY, MWID, { dots: 0, glow: .6, highlight: ['United Arab Emirates'] });
+  const [dx, dy] = DXB(); FROM.forEach((f, i) => { const [x, y] = mapPt(MX, MY, MWID, f[0], f[1]); arc(x, y, dx, dy, wt(10, 'world') - .1 + i * .08, .6, i % 2 ? '#ffd54a' : HYPE, .25); });
+  ctx.restore();
+  bigNum(0, W / 2, 1050, P(10).s - .1, P(10).s, { suffix: '%', size: 260, color: '#35d07f' });
+  labelBox('PERSONAL INCOME TAX', W / 2, 1230, { at: wt(10, 'personal') - .1, bg: GRN, color: INK, size: 64 });
+  labelBox('THE WORLD MOVED IN', W / 2, 1360, { at: wt(10, 'moving') - .1, bg: YEL, color: INK, size: 64 });
+}
+
+// 8. CONTRAST — the 2009 crash, the debt, the rescue (map: Abu Dhabi → Dubai)
+function shotCrash() {
+  bgTwist();
+  const j = T > wt(11, 'collapsed') && T < P(12).s ? (rng(Math.floor(T * 24))() - .5) * 10 : 0;
+  ctx.save(); ctx.translate(j, 0);
+  labelBox('2009', W / 2, 330, { at: P(11).s - .05, bg: RED, size: 90 });
+  bold('IT ALMOST COLLAPSED', W / 2, 480, { at: wt(11, 'almost') - .05, size: 78 });
+  ctx.restore();
+  flash(wt(11, 'collapsed'), '255,60,60', .3, .2);
+  bigNum(26, W / 2, 760, wt(12, 'twenty') - .1, wte(12, 'billion') + .05, { prefix: '$', suffix: 'B', size: 230, color: '#ff3b3b' });
+  labelBox('DEBT STANDSTILL · DUBAI WORLD', W / 2, 920, { at: wt(12, 'delay') - .1, bg: '#fff', color: INK, size: 46 });
+  // rescue map
+  if (T > P(13).s - .3) {
+    const a = seg(T, P(13).s - .3, P(13).s + .1); ctx.save(); ctx.globalAlpha *= a;
+    ctx.save(); ctx.fillStyle = '#0b1530'; ctx.fillRect(60, 1010, 960, 560); ctx.beginPath(); ctx.rect(60, 1010, 960, 560); ctx.clip(); gridLines(.08, 60); ctx.restore();
+    const px1 = 280, py1 = 1330, px2 = 800, py2 = 1290;
+    arc(px1, py1 - 40, px2, py2 - 40, wt(13, 'stepped') - .1, .6, '#35d07f', .35);
+    ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 3; ctx.strokeRect(60, 1010, 960, 560);
+    pin(px1, py1, P(13).s, 'ABU DHABI', '#8b95a8', .8); pin(px2, py2, P(13).s + .2, 'DUBAI', RED, .8);
+    ctx.restore();
+    labelBox('$10B RESCUE', W / 2, 1490, { at: wt(13, 'ten') - .1, bg: GRN, color: INK, size: 70 });
+  }
+  sourceTag('NOV 25 & DEC 14, 2009 · REUTERS / AL JAZEERA', P(12).s + .3);
+}
+
+// 9. ANALOGY — startup: oil = seed money, ports/planes/tourists = product
+function shotStartup() {
+  bgDeep();
+  presenter(W / 2, H + 120, 1.15, { at: P(14).s - .2 });
+  bold('THINK OF IT LIKE', W / 2, 330, { at: P(14).s - .05, size: 80, outAt: P(15).s - .2 });
+  labelBox('A STARTUP', W / 2, 460, { at: wt(14, 'startup') - .1, bg: YEL, color: INK, size: 100, outAt: P(15).s - .2 });
+  node(W / 2, 360, 'drop', 'OIL', P(15).s - .05, { sub: 'THE SEED MONEY', subCol: YEL });
+  arrowDraw(W / 2, 490, W / 2, 600, wt(15, 'ports') - .2, '#fff');
+  node(W / 2, 720, 'photo', 'PORTS · PLANES', wt(15, 'ports') - .05, { sub: '+ TOURISTS = THE PRODUCT', subCol: HYPE, img: 'port' });
+}
+
+// 10. SUMMARY — the world's stopover: routes through Dubai
+const ROUTES = [[[-0.1, 51.5], [151.2, -33.9]], [[-74, 40.7], [72.9, 19.1]], [[2.35, 48.85], [103.8, 1.35]], [[31.2, 30.0], [121.5, 31.2]]];
+function shotStopover() {
+  bgDeep();
+  worldMap(MX, MY, MWID, { glow: .7, highlight: ['United Arab Emirates'] });
+  const [dx, dy] = DXB();
+  ROUTES.forEach((r, i) => { const [x1, y1] = mapPt(MX, MY, MWID, ...r[0]), [x2, y2] = mapPt(MX, MY, MWID, ...r[1]), t0 = wt(16, 'it', 1) + i * .15;
+    arc(x1, y1, dx, dy, t0, .5, HYPE, .2); arc(dx, dy, x2, y2, t0 + .5, .5, '#ffd54a', .2); });
+  pin(dx, dy, wt(16, 'stopover') - .3, null, RED, .8);
+  const w = tw('NOT FROM OIL', 90, BOLD, 800);
+  bold('NOT FROM OIL', W / 2, 1050, { at: wt(16, 'didn') - .05, size: 90 });
+  strike(W / 2 - w / 2 - 20, 1052, w + 40, wte(16, 'oil') + .05, RED, 14, .25);
+  labelBox("THE WORLD'S STOPOVER", W / 2, 1220, { at: wt(16, 'stopover') - .15, bg: YEL, color: INK, size: 80 });
+}
+
+// 11. BOTH SIDES
+function shotSides() {
+  bgDeep();
+  labelBox('A MODEL TO COPY?', W / 2, 380, { at: P(17).s - .05, bg: GRN, color: INK, size: 84 });
+  bold('MAYBE.', W / 2, 530, { at: wt(17, 'maybe') - .05, size: 84 });
+  if (T > P(18).s - .3) { const t0 = P(18).s - .2; for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) { const i = r * 9 + c, a = seg(T, t0 + i * .015, t0 + i * .015 + .25); if (a <= 0) continue;
+      const x = 180 + c * 90, y = 760 + r * 82; ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#ffd54a'; ctx.beginPath(); ctx.arc(x, y - 18, 13, Math.PI, 0); ctx.fill(); ctx.fillRect(x - 17, y - 20, 34, 5);
+      ctx.fillStyle = '#e9edf5'; ctx.beginPath(); ctx.arc(x, y - 4, 11, 0, 7); ctx.fill(); ctx.fillRect(x - 15, y + 10, 30, 30); ctx.restore(); } }
+  labelBox('MIGRANT WORKERS', W / 2, 1310, { at: wt(18, 'migrant') - .1, bg: '#fff', color: INK, size: 64 });
+  labelBox('+ BORROWED MONEY', W / 2, 1430, { at: wt(18, 'borrowed') - .1, bg: RED, size: 64 });
+}
+
+// 12. ASK THE AUDIENCE
+function shotAsk() {
+  bgDeep();
+  presenter(W / 2, H + 120, 1.15, { at: P(19).s - .2 });
+  labelBox('WHAT DO YOU THINK?', W / 2, 380, { at: P(19).s - .05, bg: YEL, color: INK, size: 84 });
+  bold('COULD YOUR COUNTRY', W / 2, 540, { at: wt(19, 'could') - .05, size: 76 });
+  labelBox('COPY DUBAI?', W / 2, 680, { at: wt(19, 'copy') - .1, bg: RED, size: 100 });
+  const p = eBack(seg(T, P(20).s - .1, P(20).s + .3));
+  if (T > P(20).s - .1) { ctx.save(); ctx.translate(W / 2, 900); ctx.scale(p, p); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 30; ctx.fillStyle = '#fff'; ctx.fillRect(-380, -80, 760, 160);
+    ctx.beginPath(); ctx.moveTo(-300, 80); ctx.lineTo(-250, 80); ctx.lineTo(-300, 130); ctx.fill(); ctx.shadowColor = 'transparent';
+    setF(48, BOLD, 800); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText('TELL ME IN THE COMMENTS', 0, 4); ctx.restore(); }
+}
+
+TRANS.punch = function (e, A, B) {
+  if (e < .5) { ctx.save(); cam(W / 2, H / 2, lerp(1, 1.6, eIn(e * 2))); A(); ctx.restore(); }
+  else { ctx.save(); cam(W / 2, H / 2, lerp(1.25, 1, eOutQ((e - .5) * 2))); B(); ctx.restore(); }
+  const a = 1 - Math.abs(e - .5) * 2; ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(255,255,255,${a * .5})`; ctx.fillRect(-80, -80, W + 160, H + 160); ctx.restore();
+};
+
+function buildSeq() {
+  const b = (i, lead = .12) => P(i).s - lead;
+  return [
+    { fn: shotCold, end: b(2), tr: 'punch', d: .36 },
+    { fn: shotToday, end: b(3), tr: 'glitch', d: .3 },
+    { fn: shotTwist, end: b(5), tr: 'stripes', d: .45 },
+    { fn: shotChapter, end: b(6), tr: 'push', d: .38 },
+    { fn: shotRulers, end: b(7), tr: 'spin', d: .45 },
+    { fn: shotTimeline, end: b(10), tr: 'push', d: .38 },
+    { fn: shotTax, end: b(11), tr: 'glitch', d: .3 },
+    { fn: shotCrash, end: b(14), tr: 'punch', d: .36 },
+    { fn: shotStartup, end: b(16), tr: 'spin', d: .45 },
+    { fn: shotStopover, end: b(17), tr: 'stripes', d: .45 },
+    { fn: shotSides, end: b(19), tr: 'push', d: .38 },
+    { fn: shotAsk },
+  ];
+}
+</script>
+</body></html>

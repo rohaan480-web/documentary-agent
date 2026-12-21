@@ -1,0 +1,21 @@
+{
+  "_help": "python scripts/prep.py treatments.json  (run inside the project folder). Inputs in img/, outputs in tx/. Colours = the emotion of the beat (references/color-psychology.md).",
+  "papers": true,
+  "plates": [
+    {"src": "img/money.jpg", "out": "A_hook", "mode": "duo", "colors": ["#081a10", "#1e8c50", "#aaffc8"], "focus": [0.55, 0.5], "ink": 0.35},
+    {"src": "img/money.jpg", "out": "C_threat", "mode": "duo", "colors": ["#0c0406", "#c8142a", "#ffaaa0"], "focus": [0.4, 0.5], "ink": 0.5},
+    {"src": "img/money.jpg", "out": "E_event", "mode": "duo", "colors": ["#281800", "#f0aa1e", "#ffecaa"], "focus": [0.5, 0.5], "ink": 0.38},
+    {"src": "img/money.jpg", "out": "F_final", "mode": "doc", "focus": [0.5, 0.5]}
+  ],
+  "prints": [
+    {"src": "img/placeholder_1.jpg", "out": "T_one", "width": 560},
+    {"src": "img/placeholder_2.jpg", "out": "T_two", "width": 600},
+    {"src": "img/placeholder_3.jpg", "out": "T_three", "width": 560}
+  ],
+  "cutouts": [
+    {"_example": "a person photo -> background removed -> B&W with halftone outline", "src": "img/subject.jpg", "out": "X_subject", "ring": "#e2162c", "height": 1350}
+  ],
+  "walls": [
+    {"_example": "a folder of covers/faces/headlines for a wall grid", "glob": "img/wall/*.jpg", "prefix": "W_", "size": [300, 450]}
+  ]
+}

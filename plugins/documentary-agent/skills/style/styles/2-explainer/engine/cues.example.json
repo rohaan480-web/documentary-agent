@@ -1,0 +1,351 @@
+{
+ "echo": 0.0,
+ "music_gain": 0.2,
+ "music": {
+  "groove_in": 2,
+  "breakdown": 11,
+  "back_in": 14,
+  "last": 19
+ },
+ "ambience": null,
+ "tick_trim": [
+  0.2,
+  0.42
+ ],
+ "cues": [
+  {
+   "type": "sfx",
+   "sfx": "s2_shutter",
+   "at": 0.05,
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_whoosh_wide",
+   "at": "word:1:strikes-0.2",
+   "gain": 0.45,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_ping",
+   "at": "word:1:dubai-0.05",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_boom",
+   "at": "word:1:dubai",
+   "gain": 0.35,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_glitch",
+   "at": "phrase:2-0.12",
+   "gain": 0.3
+  },
+  {
+   "type": "roll",
+   "from": "word:2:four-0.1",
+   "to": "word:2:million+0.05",
+   "gain": 0.28
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_pop",
+   "at": "word:2:people-0.1",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_whoosh",
+   "at": "phrase:3-0.15",
+   "gain": 0.45,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_pop",
+   "at": "word:3:strange-0.05",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_glitch",
+   "at": "word:3:oil-0.05",
+   "gain": 0.3
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_boom",
+   "at": "word:3:economy",
+   "gain": 0.4,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_riser",
+   "at": "word:4:rich-1.0",
+   "gain": 0.3,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_boom",
+   "at": "word:4:rich",
+   "gain": 0.45,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_whoosh_wide",
+   "at": "phrase:5-0.15",
+   "gain": 0.45,
+   "align": "peak"
+  },
+  {
+   "type": "roll",
+   "from": "phrase:5",
+   "to": "end:5+0.2",
+   "gain": 0.22
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_whoosh",
+   "at": "phrase:6-0.15",
+   "gain": 0.45,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_glitch",
+   "at": "word:6:last",
+   "gain": 0.25
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_whoosh",
+   "at": "phrase:7-0.15",
+   "gain": 0.45,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_shutter",
+   "at": "word:7:nineteen",
+   "gain": 0.45
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_pop",
+   "at": "word:7:jebel",
+   "gain": 0.35
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_whoosh_wide",
+   "at": "word:8:nineteen-0.3",
+   "gain": 0.4,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_ping",
+   "at": "word:8:launched",
+   "gain": 0.35
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_pop",
+   "at": "word:8:emirates",
+   "gain": 0.35
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_whoosh_wide",
+   "at": "word:9:twenty-0.3",
+   "gain": 0.4,
+   "align": "peak"
+  },
+  {
+   "type": "roll",
+   "from": "word:9:ninety-0.1",
+   "to": "word:9:million+0.05",
+   "gain": 0.28
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_ping",
+   "at": "word:9:more",
+   "gain": 0.35
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_glitch",
+   "at": "phrase:10-0.12",
+   "gain": 0.3
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_pop",
+   "at": "word:10:personal-0.1",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_whoosh",
+   "at": "word:10:world-0.1",
+   "gain": 0.4,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_whoosh_wide",
+   "at": "phrase:11-0.12",
+   "gain": 0.45,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_glitch",
+   "at": "word:11:collapsed",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_boom",
+   "at": "word:11:collapsed",
+   "gain": 0.5,
+   "align": "peak"
+  },
+  {
+   "type": "roll",
+   "from": "word:12:twenty-0.1",
+   "to": "word:12:billion+0.05",
+   "gain": 0.28
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_paper",
+   "at": "word:12:delay",
+   "gain": 0.6
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_whoosh",
+   "at": "phrase:13-0.1",
+   "gain": 0.4,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_ping",
+   "at": "word:13:ten",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_whoosh_wide",
+   "at": "phrase:14-0.12",
+   "gain": 0.45,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_pop",
+   "at": "word:14:startup-0.1",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_pop",
+   "at": "phrase:15",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_pop",
+   "at": "word:15:ports-0.05",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_glitch",
+   "at": "phrase:16-0.12",
+   "gain": 0.3
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_highlight",
+   "at": "word:16:oil",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_whoosh",
+   "at": "word:16:it:1",
+   "gain": 0.4,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_boom",
+   "at": "word:16:stopover",
+   "gain": 0.4,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_whoosh",
+   "at": "phrase:17-0.12",
+   "gain": 0.45,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_ping",
+   "at": "word:17:maybe",
+   "gain": 0.35
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_riser",
+   "at": "phrase:18-0.6",
+   "gain": 0.25,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_pop",
+   "at": "word:18:migrant-0.1",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_glitch",
+   "at": "word:18:borrowed",
+   "gain": 0.25
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_whoosh_wide",
+   "at": "phrase:19-0.12",
+   "gain": 0.45,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_pop",
+   "at": "word:19:copy-0.1",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s2_pop",
+   "at": "phrase:20",
+   "gain": 0.5
+  }
+ ],
+ "music_file": "music/explainer_bed.mp3"
+}

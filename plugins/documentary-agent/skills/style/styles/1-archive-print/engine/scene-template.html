@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="doc-kit.js"></script>
+<script>
+/* =====================================================================
+   DEMO SCENE — one example of every documentary pattern in the kit.
+   Copy this file per project and rewrite the shots. Phrase indices (P(i), wt(i,'word'))
+   refer to templates/script.example.json; re-run tts.py when you change the script.
+   ===================================================================== */
+const CONFIG = {
+  corners: ['TOPIC', 'A SHORT DOCUMENTARY', 'YEAR'],      // poster-style corner meta (or null)
+  palette: { /* override base colours, e.g. ALERT: '#ffde46' */ },
+};
+const ASSETS = {
+  paper_light: 'tx/paper_light.jpg', paper_dark: 'tx/paper_dark.jpg',
+  A_hook: 'tx/A_hook.jpg', C_threat: 'tx/C_threat.jpg', E_event: 'tx/E_event.jpg', F_final: 'tx/F_final.jpg',
+  T_one: 'tx/T_one.png', T_two: 'tx/T_two.png', T_three: 'tx/T_three.png',
+  X_subject: 'tx/X_subject.png',          // optional cut-out (skipped if missing)
+};
+
+// 1 — HOOK: the number. Money green = wealth.   "Four point seven billion dollars. In a single weekend."
+function shotHook() {
+  fillAll(INK);
+  plate('A_hook', seg(T, 0, P(2).s), { z0: 1.02, z1: 1.16, py: 40 });
+  shade(.55, .35, .7);
+  typeT('FIRST WEEKEND REVENUE', W / 2, 610, { at: .15, size: 34, color: MONEY, cps: 30, outAt: P(2).s - .4 });
+  counter(4.7, W / 2, 990, wt(0, 'four') - .05, wt(0, 'billion') + .1, { prefix: '$', decimals: 1, size: 330 });
+  barWord('BILLION', W / 2, 1180, { at: wt(0, 'billion'), size: 150, bar: MONEY, color: INK });
+  soft('in a single weekend.', W / 2, 1400, { at: wt(1, 'in') - .05, size: 118, f: SERIF, style: 'italic' });
+  hl(W / 2 - 60, 1424, 420, 8, ALERT, wt(1, 'weekend'), .3);
+}
+
+// 2 — COMPARISON PAGE: torn prints on newsprint, camera glides down; "Ever." strikes every record.
+const RECORDS = [
+  { img: 'T_one', w: 560, rot: -.035, kind: 'MOVIE · YEAR', title: 'BIGGEST FILM OPENING', stat: '$X.XB', note: 'WHAT THE RECORD WAS', src: 'SOURCE: NAME THE SOURCE', word: 'movie' },
+  { img: 'T_two', w: 600, rot: .03, kind: 'ALBUM · YEAR', title: 'BIGGEST ALBUM WEEK', stat: 'X.XM', note: 'WHAT THE RECORD WAS', src: 'SOURCE: NAME THE SOURCE', word: 'album' },
+  { img: 'T_three', w: 560, rot: -.025, kind: 'RECORD · YEAR', title: 'PREVIOUS RECORD HOLDER', stat: '$XB', note: 'WHAT THE RECORD WAS', src: 'SOURCE: NAME THE SOURCE', word: 'record' },
+];
+const STEP = 1500;
+function shotCompare() {
+  paperBg(false, seg(T, P(2).s - .6, P(4).s));
+  const t = RECORDS.map(r => wt(2, r.word)), y0 = 940;
+  let focus = 0; for (let i = 1; i < 3; i++) focus += eIOexp(seg(T, t[i] - .32, t[i] + .02));
+  const ev = eIO(seg(T, wt(3, 'ever') - .4, wt(3, 'ever') + .2));
+  ctx.save(); cam(W / 2, lerp(y0 + focus * STEP, y0 + STEP, ev), lerp(1, .5, ev), W / 2, 960 + 40 * ev);
+  soft('BIGGER THAN ANY', W / 2, y0 - 720, { at: P(2).s - .05, size: 96, color: INK, shadow: false });
+  RECORDS.forEach((r, i) => {
+    const cy = y0 + i * STEP, t0 = t[i];
+    typeT(r.kind, W / 2, cy - 600, { at: t0 - .1, size: 34, color: INK, cps: 34, cursor: false, track: 4, weight: 600 });
+    const p = print(r.img, W / 2, cy - 40, r.w, r.rot, t0 - .05);
+    if (p) tape(W / 2 + (i % 2 ? -170 : 170), cy - 40 - p.h / 2 + 10, 190, i % 2 ? -.3 : .32, clamp((T - t0) * 4));
+    soft(r.title, W / 2, cy + 480, { at: t0 + .12, size: 40, f: MONO, weight: 600, color: INK, shadow: false, base: 3 });
+    barWord(r.stat, W / 2, cy + 650, { at: t0 + .2, size: 150, bar: ALERT, color: INK });
+    soft(r.note, W / 2, cy + 735, { at: t0 + .32, size: 34, f: MONO, weight: 600, color: INK, shadow: false, base: 2 });
+    soft(r.src, W / 2, cy + 790, { at: t0 + .4, size: 22, f: MONO, color: 'rgba(16,15,14,.55)', shadow: false, base: 2 });
+    if (ev > 0) strike(W / 2 - 330, cy + 620, 660, wt(3, 'ever') + i * .07, THREAT, 22, .22);
+  });
+  ctx.restore();
+  bigStamp('EVER.', W / 2, 1010, wt(3, 'ever'));
+}
+
+// 3 — THE TWIST: threat red. Big word BEHIND the cut-out, tape across the eyes.   "But the money, isn't the scary part."
+function shotTwist() {
+  fillAll('#0b0304');
+  plate('C_threat', seg(T, P(4).s - .5, P(5).s), { z0: 1.0, z1: 1.1, alpha: .55 });
+  shade(.5, .45, .7);
+  soft('but the money,', W / 2, 430, { at: wt(4, 'but') - .05, size: 110, f: SERIF, style: 'italic' });
+  rise("ISN'T THE", W / 2, 600, { at: wt(4, 'isn') - .05, size: 140 });
+  const j = T > wt(4, 'scary') ? rng(Math.floor(T * 24))() : 0;
+  ctx.save(); ctx.translate((j - .5) * 6, 0); rise('SCARY', W / 2, 1020, { at: wt(4, 'scary') - .06, size: 400, color: THREAT }); ctx.restore();
+  cutout('X_subject', W / 2, H + 10, 1250, P(4).s - .2, { rise: 300 });
+  // place the tape on the subject's eyes: measure the eye position in the cut-out PNG and convert (see SKILL.md)
+  if (IMG.X_subject) tapeBar(W / 2 + 60, 900, 500, 92, wt(4, 'part') - .05, { label: 'PART' });
+}
+
+// 4 — THE QUESTION: near-black, typewriter.   "Every rival now asks one question."
+function shotQuestion() {
+  fillAll('#060505');
+  typeT('EVERY RIVAL NOW ASKS', W / 2, 860, { at: P(5).s - .05, size: 48, cps: 18, weight: 600 });
+  rise('ONE QUESTION.', W / 2, 1100, { at: wt(5, 'one') - .05, size: 190 });
+}
+
+// 5 — THE SPLIT: gold (winning) vs red (losing).   "Are we the event, or the casualty?"
+function shotSplit() {
+  fillAll(INK);
+  const mid = lerp(lerp(H / 2, 1010, eIO(seg(T, wt(6, 'event'), wt(6, 'or')))), 860, eIO(seg(T, wt(6, 'casualty') - .1, wt(6, 'casualty') + .3)));
+  ctx.save(); ctx.beginPath(); ctx.rect(-80, -80, W + 160, mid + 80); ctx.clip(); ctx.translate(0, mid - H / 2 - 120); plate('E_event', seg(T, P(6).s - .5, P(7).s)); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(-80, mid, W + 160, H - mid + 80); ctx.clip(); ctx.translate(0, mid - 300); plate('C_threat', 0); ctx.restore();
+  ctx.fillStyle = BONE; ctx.fillRect(-80, mid - 4, W + 160, 8);
+  soft('are we', W / 2, mid - 380, { at: wt(6, 'are') - .05, size: 96, f: SERIF, style: 'italic' });
+  barWord('THE EVENT', W / 2, mid - 150, { at: wt(6, 'event') - .08, size: 170, bar: GOLD, color: INK });
+  soft('or', W / 2, mid + 130, { at: wt(6, 'or') - .05, size: 96, f: SERIF, style: 'italic' });
+  barWord('THE CASUALTY?', W / 2, mid + 340, { at: wt(6, 'casualty') - .08, size: 170, bar: THREAT, color: BONE });
+}
+
+// 6 — THE LINE: B&W turning gold, strike the cliché, the bar slides in.   "It didn't raise the bar. It became the bar."
+function shotFinal() {
+  fillAll(INK);
+  const k = seg(T, P(7).s - .5, DUR);
+  plate('F_final', k, { z0: 1.0, z1: 1.12, py: 40 });
+  tint(GOLD, .5 * eIO(seg(T, wt(8, 'became') - .1, wt(8, 'bar') + .2)), 'color');
+  shade(.6, .2, .75);
+  soft("didn't", W / 2, 840, { at: wt(7, 'didn') - .05, size: 110, f: SERIF, style: 'italic' });
+  const rw = tw('RAISE THE BAR.', 150);
+  rise('RAISE THE BAR.', W / 2, 1020, { at: wt(7, 'raise') - .05, size: 150 });
+  strike(W / 2 - rw / 2 - 20, 965, rw + 40, wt(7, 'bar') + .15, THREAT, 16, .25);
+  const pb = eIOexp(seg(T, wt(8, 'it') - .1, wt(8, 'became') + .15));
+  if (pb > 0) { ctx.save(); ctx.fillStyle = GOLD; ctx.shadowColor = 'rgba(255,196,54,.7)'; ctx.shadowBlur = 50; ctx.fillRect(lerp(-W, 0, pb) - 80, 1210, W + 160, 230); ctx.restore(); }
+  rise('IT BECAME THE BAR.', W / 2, 1385, { at: wt(8, 'became') - .05, size: 140, color: INK });
+}
+
+// ---------- the timeline: each shot hands over to the next with a transition ----------
+function buildSeq() {
+  const b = (i, lead = .12) => P(i).s - lead;      // cut a little BEFORE the next line starts
+  return [
+    { fn: shotHook, end: b(2), tr: 'zoom', d: .5 },
+    { fn: shotCompare, end: b(4), tr: 'zoomOut', d: .5 },
+    { fn: shotTwist, end: b(5, .1), tr: 'flashCut', d: .2 },
+    { fn: shotQuestion, end: b(6, .1), tr: 'whipUp', d: .42 },
+    { fn: shotSplit, end: b(7), tr: 'zoom', d: .48 },
+    { fn: shotFinal },
+  ];
+}
+</script>
+</body></html>

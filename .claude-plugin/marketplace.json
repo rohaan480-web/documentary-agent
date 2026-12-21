@@ -1,0 +1,15 @@
+{
+  "name": "rohaan",
+  "owner": { "name": "Rohaan" },
+  "metadata": { "description": "Rohaan's Claude Code plugins" },
+  "plugins": [
+    {
+      "name": "documentary-agent",
+      "source": "./plugins/documentary-agent",
+      "description": "Documentary Agent by Rohaan: make vertical documentary reels on any topic in 4 styles with /style 1-4.",
+      "version": "1.0.0",
+      "author": { "name": "Rohaan" },
+      "category": "productivity"
+    }
+  ]
+}

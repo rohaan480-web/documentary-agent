@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="build/env.js"></script>
+<script src="doc-kit.js"></script>
+<script>
+/* STYLE 4 — VOX-STYLE EXPLAINER (full): "Why Taylor Swift re-recorded her albums".
+   Clean cream paper, colour sticker cut-outs, yellow highlighter, hand-drawn marker notes, kinetic sans type,
+   12 fps stepped graphics, camera-blur transitions, calm narrator. */
+const CONFIG = { corners: null, film: false, vignette: false, palette: {}, fonts: ['900 80px "Libre Franklin"', '700 40px "Libre Franklin"', '700 60px Caveat'] };
+const ASSETS = { taylor: 'img/taylor_sticker_sh.png' };
+const SANS = '"Libre Franklin", Helvetica, sans-serif', HAND = 'Caveat, cursive';
+const CREAM = '#f3ede1', INKV = '#1d1d1f', VOXY = '#ffe600', MARK = '#e4352b';
+const S = () => Math.floor(T * 12) / 12;                     // 12 fps stepped time for graphics
+const st = (a, b) => clamp((S() - a) / (b - a));              // stepped progress
+const ALB = [['TAYLOR SWIFT', '2006', '#3fb8af'], ['FEARLESS', '2008', '#e6b74c'], ['SPEAK NOW', '2010', '#8e5cc4'], ['RED', '2012', '#c7303a'], ['1989', '2014', '#7fb6e0'], ['REPUTATION', '2017', '#2f2f33']];
+const REREC = { 1: '2021', 2: '2023', 3: '2021', 4: '2023' };   // Taylor's Version release years
+
+let _PAPER = null;
+function paperV() { if (!_PAPER) { _PAPER = document.createElement('canvas'); _PAPER.width = 1280; _PAPER.height = 2120; const prev = ctx; ctx = _PAPER.getContext('2d'); ctx.translate(100, 100); paperV0(); ctx = prev; }
+  ctx.drawImage(_PAPER, -100, -100); }
+function paperV0() { ctx.fillStyle = CREAM; ctx.fillRect(-100, -100, 1280, 2120); const r = rng(4); ctx.save(); ctx.globalAlpha = .06;
+  for (let i = 0; i < 2200; i++) { ctx.fillStyle = r() > .5 ? '#7a6a50' : '#fff'; ctx.fillRect(r() * 1080, r() * 1920, 2, 2); } ctx.restore();
+  ctx.save(); ctx.strokeStyle = 'rgba(29,29,31,.05)'; ctx.lineWidth = 2; for (let x = 0; x <= 1080; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1920); ctx.stroke(); } for (let y = 0; y <= 1920; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke(); } ctx.restore(); }
+function kin(text, x, y, at, o = {}) {   // kinetic type: stepped slide-up + fade
+  const { size = 90, color = INKV, weight = 900, align = 'left', f = SANS } = o; const p = st(at, at + .34); if (p <= 0) return;
+  ctx.save(); ctx.globalAlpha *= p; ctx.font = `${weight} ${size}px ${f}`; ctx.textAlign = align; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = color; ctx.fillText(text, x, y + (1 - p) * 40); ctx.restore(); }
+function highlight(x, y, w, h, at, dur = .4) { const p = st(at, at + dur); if (p <= 0) return; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = VOXY;
+  ctx.beginPath(); ctx.moveTo(x, y + 6); ctx.lineTo(x + w * p, y); ctx.lineTo(x + w * p + 4, y + h - 4); ctx.lineTo(x - 2, y + h); ctx.closePath(); ctx.fill(); ctx.restore(); }
+function sticker(key, cx, bottom, h, at, rot = 0) { const im = IMG[key]; if (!im) return; const p = st(at, at + .5); if (p <= 0) return; const w = h * im.width / im.height;
+  ctx.save(); ctx.translate(cx + (1 - eOut(p)) * 500, bottom); ctx.rotate(rot); ctx.drawImage(im, -w / 2, -h, w, h); ctx.restore(); }
+// hand-drawn marker stroke along points (draws itself, stepped)
+function markerPath(pts, at, dur = .45, col = MARK, lw = 11) { const p = st(at, at + dur); if (p <= 0) return; const n = Math.max(2, Math.floor(pts.length * p));
+  ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); pts.slice(0, n).forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke(); ctx.restore(); }
+function markerCircle(cx, cy, rx, ry, at, col = MARK) { const pts = []; for (let i = 0; i <= 60; i++) { const a = -2.4 + i / 60 * Math.PI * 2.15, j = Math.sin(i * 1.7) * 4; pts.push([cx + Math.cos(a) * (rx + j), cy + Math.sin(a) * (ry + j)]); } markerPath(pts, at, .5, col); }
+function markerArrow(x1, y1, x2, y2, at, col = MARK) { const pts = []; for (let i = 0; i <= 30; i++) { const u = i / 30; pts.push([lerp(x1, x2, u) + Math.sin(u * Math.PI) * 40, lerp(y1, y2, u) - Math.sin(u * Math.PI) * 30]); } markerPath(pts, at, .4, col);
+  if (st(at + .35, at + .45) > 0) { const a = Math.atan2(y2 - pts[28][1], x2 - pts[28][0]); markerPath([[x2 - Math.cos(a - .5) * 50, y2 - Math.sin(a - .5) * 50], [x2, y2], [x2 - Math.cos(a + .5) * 50, y2 - Math.sin(a + .5) * 50]], at + .35, .12, col); } }
+function hand(text, x, y, at, o = {}) { const { size = 72, col = MARK, rot = -.05 } = o; const p = st(at, at + .3); if (p <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha *= p; ctx.font = `700 ${size}px ${HAND}`; ctx.textAlign = 'center'; ctx.fillStyle = col; ctx.fillText(text, 0, 0); ctx.restore(); }
+function vinyl(cx, cy, r, alb, o = {}) { const { spin = 0, gray = 0, alpha = 1 } = o; ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(cx, cy); ctx.rotate(spin);
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.arc(4, 9, r + 3, 0, 7); ctx.fill(); ctx.fillStyle = '#151517'; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 2; for (let k = .45; k < .97; k += .07) { ctx.beginPath(); ctx.arc(0, 0, r * k, 0, 7); ctx.stroke(); }
+  ctx.fillStyle = gray > .5 ? '#9a9a9a' : alb[2]; ctx.beginPath(); ctx.arc(0, 0, r * .38, 0, 7); ctx.fill(); ctx.fillStyle = CREAM; ctx.beginPath(); ctx.arc(0, 0, r * .05, 0, 7); ctx.fill();
+  ctx.rotate(-spin); ctx.font = `800 ${Math.round(r * .13)}px ${SANS}`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText(alb[0], 0, -r * .08); ctx.font = `700 ${Math.round(r * .12)}px ${SANS}`; ctx.fillText(alb[1], 0, r * .17); ctx.restore(); }
+function padlock(x, y, s, at) { const p = st(at, at + .25); if (p <= 0) return; ctx.save(); ctx.translate(x, y - (1 - p) * 60); ctx.globalAlpha *= p; ctx.scale(s, s);
+  ctx.lineWidth = 12; ctx.strokeStyle = INKV; ctx.beginPath(); ctx.arc(0, -30, 26, Math.PI, 0); ctx.stroke(); ctx.fillStyle = INKV; ctx.beginPath(); ctx.roundRect(-40, -30, 80, 64, 10); ctx.fill(); ctx.fillStyle = VOXY; ctx.beginPath(); ctx.arc(0, -2, 9, 0, 7); ctx.fill(); ctx.restore(); }
+function sourceV(text, at) { const p = st(at, at + .3); if (p <= 0) return; ctx.save(); ctx.globalAlpha *= p * .7; ctx.font = `600 24px ${SANS}`; ctx.textAlign = 'left'; ctx.fillStyle = INKV; ctx.fillText(text, 60, 1640); ctx.restore(); }
+const GRID = (i) => [210 + (i % 3) * 330, 1060 + Math.floor(i / 3) * 330];
+
+// ---------- full-documentary helpers ----------
+function card(x, y, w, h, at, fn) { const p = st(at, at + .3); if (p <= 0) return; ctx.save(); ctx.globalAlpha *= p; ctx.translate(0, (1 - p) * 30);
+  ctx.fillStyle = 'rgba(0,0,0,.08)'; ctx.fillRect(x + 6, y + 10, w, h); ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h); fn(); ctx.restore(); }
+function typed(text, x, y, at, cps = 34, o = {}) { const { size = 50, weight = 700, color = INKV, f = SANS } = o; if (S() < at) return; const n = Math.min(text.length, Math.floor((S() - at) * cps));
+  ctx.save(); ctx.font = `${weight} ${size}px ${f}`; ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.fillText(text.slice(0, n), x, y); ctx.restore(); }
+function tw4(text, size, weight = 700, f = SANS) { ctx.save(); ctx.font = `${weight} ${size}px ${f}`; const w = ctx.measureText(text).width; ctx.restore(); return w; }
+function hlWord(full, word, x, y, size, at, weight = 800) { const i = full.indexOf(word); if (i < 0) return; const x0 = x + tw4(full.slice(0, i), size, weight), w = tw4(word, size, weight); highlight(x0 - 6, y - size * .82, w + 12, size * 1.05, at, .35); }
+// hand-drawn company box with a label
+function compBox(x, y, w, h, label, at, col = INKV) { const pts = [[x, y], [x + w, y + 3], [x + w - 2, y + h], [x + 2, y + h - 2], [x, y]]; const fine = []; for (let k = 0; k < 4; k++) for (let i = 0; i <= 12; i++) { const a = pts[k], b = pts[k + 1], u = i / 12; fine.push([lerp(a[0], b[0], u) + Math.sin(i + k) * 2, lerp(a[1], b[1], u) + Math.cos(i + k) * 2]); }
+  markerPath(fine, at, .45, col, 8); hand(label, x + w / 2, y - 22, at + .2, { size: 60, col, rot: -.02 }); }
+function smallVinyl(i, x, y, r, o = {}) { vinyl(x, y, r, ALB[i], { spin: S() * (o.fast ? 2.2 : .5) + i, gray: o.gray || 0, alpha: o.alpha ?? 1 }); }
+function sixIn(bx, by, bw, at, o = {}) { for (let i = 0; i < 6; i++) { const x = bx + 95 + (i % 3) * ((bw - 190) / 2), y = by + 110 + Math.floor(i / 3) * 190, p = st(at + i * .06, at + i * .06 + .25); if (p <= 0) continue; smallVinyl(i, x, y + (1 - p) * 40, 82, { alpha: p, gray: o.gray ? o.gray(i) : 0, fast: o.fast && o.fast(i) }); if (o.lock && o.lock(i)) padlock(x + 60, y - 60, .6, -1); } }
+function coin4(x, y, at) { const p = st(at, at + .25); if (p <= 0) return; ctx.save(); ctx.globalAlpha *= p; ctx.translate(x, y + (1 - p) * -40); ctx.fillStyle = VOXY; ctx.strokeStyle = INKV; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, 38, 0, 7); ctx.fill(); ctx.stroke(); ctx.font = `900 40px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INKV; ctx.fillText('$', 0, 2); ctx.restore(); }
+function openLock(x, y, s, at) { const p = st(at, at + .3); if (p <= 0) return; ctx.save(); ctx.translate(x, y); ctx.globalAlpha *= p; ctx.scale(s, s); ctx.lineWidth = 12; ctx.strokeStyle = INKV; ctx.beginPath(); ctx.arc(-34, -40, 26, Math.PI, 0); ctx.stroke(); ctx.fillStyle = INKV; ctx.beginPath(); ctx.roundRect(-40, -30, 80, 64, 10); ctx.fill(); ctx.fillStyle = '#3ccf91'; ctx.beginPath(); ctx.arc(0, -2, 9, 0, 7); ctx.fill(); ctx.restore(); }
+function person4(x, y, s, col) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, -60, 26, 0, 7); ctx.fill(); ctx.beginPath(); ctx.roundRect(-30, -30, 60, 60, [30, 30, 6, 6]); ctx.fill(); ctx.restore(); }
+const push4 = () => { const z = 1 + .035 * ((S() * .2) % 1); ctx.translate(540, 960); ctx.scale(z, z); ctx.translate(-540, -960); };
+
+// 1 — THE QUESTION
+function v1() { paperV(); ctx.save(); push4();
+  const L1 = 'Why would one of', L2 = 'the biggest pop stars', L3 = 'record the same', L4 = 'albums twice?';
+  kin(L1, 60, 260, P(0).s - .05, { size: 74 }); kin(L2, 60, 350, wt(0, 'biggest') - .1, { size: 74 }); kin(L3, 60, 470, wt(0, 'record') - .1, { size: 86 }); kin(L4, 60, 570, wt(0, 'albums') - .1, { size: 86 });
+  hlWord(L3, 'same', 60, 470, 86, wt(0, 'same') - .05, 900); hlWord(L4, 'twice?', 60, 570, 86, wt(0, 'twice') - .05, 900);
+  const p = st(wt(0, 'same'), wt(0, 'same') + .3); if (p > 0) { smallVinyl(1, 300, 900, 170 * p); smallVinyl(1, 780, 900, 170 * p); hand('=', 540, 930, wt(0, 'twice'), { size: 160, col: MARK, rot: 0 }); }
+  sticker('taylor', 760, 1560, 600, wt(0, 'pop') - .2, .03);
+  ctx.restore(); }
+// 2 — MASTERS
+function v2() { paperV(); ctx.save(); push4();
+  kin('To understand it,', 60, 420, P(1).s - .05, { size: 70, weight: 700 }); kin('you need to know one word:', 60, 510, wt(1, 'need') - .1, { size: 70, weight: 700 });
+  kin('MASTERS', 60, 760, wt(1, 'masters') - .12, { size: 175, weight: 900 }); highlight(48, 620, tw4('MASTERS', 175, 900) + 24, 160, wt(1, 'masters') - .05, .4);
+  smallVinyl(0, 820, 1200, 200, { fast: false }); markerCircle(820, 1200, 260, 260, wt(1, 'masters') + .3);
+  ctx.restore(); }
+// 3 — WHAT A MASTER IS
+function v3() { paperV(); ctx.save(); push4();
+  card(60, 220, 960, 360, P(2).s - .1, () => { ctx.font = `900 64px ${SANS}`; ctx.fillStyle = INKV; ctx.fillText('mas·ter', 100, 320); ctx.font = `italic 600 40px ${SANS}`; ctx.fillStyle = '#777'; ctx.fillText('(noun)', 380, 318);
+    typed('the original recording of a song', 100, 430, wt(2, 'original') - .1, 30, { size: 50, weight: 700 }); if (S() > wt(2, 'original')) hlWord('the original recording of a song', 'original recording', 100, 430, 50, wt(2, 'original'), 700); });
+  smallVinyl(3, 260, 960, 150);
+  compBox(560, 760, 420, 300, 'OWNER', wt(2, 'whoever') - .1);
+  markerArrow(420, 940, 560, 920, wt(2, 'owns') - .05);
+  hand('controls how it\'s used', 770, 1170, wt(2, 'controls'), { size: 56, col: INKV, rot: -.03 });
+  hand('earns money from it', 770, 1260, wt(2, 'earns'), { size: 56, col: INKV, rot: .02 });
+  [0, 1, 2].forEach(k => coin4(680 + k * 100, 1380, wt(2, 'money') + k * .1));
+  ctx.restore(); }
+// 4 — BIG MACHINE OWNED THEM
+function v4() { paperV(); ctx.save(); push4();
+  kin('Her first six albums', 60, 260, P(3).s - .05, { size: 80 }); hlWord('Her first six albums', 'first six albums', 60, 260, 80, wt(3, 'six') - .05, 900);
+  sticker('taylor', 850, 820, 470, P(3).s - .2, .04);
+  compBox(70, 920, 940, 520, 'BIG MACHINE (her old label)', wt(3, 'big') - .1);
+  sixIn(70, 920, 940, wt(3, 'six') + .1);
+  hand('owned the masters', 540, 1560, wt(3, 'owned') - .05, { size: 72, col: MARK, rot: -.03 });
+  ctx.restore(); }
+// 5 — JUNE 2019: ITHACA BUYS IT
+function v5() { paperV(); ctx.save(); push4();
+  kin('JUNE 2019', 60, 250, P(4).s - .05, { size: 130 });
+  const mv = eIO(st(wt(4, 'masters') - .1, wt(4, 'masters') + .7));
+  compBox(70, 520, 440, 440, 'BIG MACHINE', P(4).s);
+  compBox(570, 1080, 440, 440, 'ITHACA HOLDINGS', wt(4, 'ithaca') - .1, MARK);
+  markerArrow(400, 980, 640, 1060, wt(4, 'bought') - .05);
+  hand('≈ $300 million (reported)', 330, 1260, wt(4, 'three') - .1, { size: 56, col: INKV, rot: -.04 });
+  for (let i = 0; i < 6; i++) { const x0 = 70 + 110 + (i % 2) * 220, y0 = 520 + 100 + Math.floor(i / 2) * 120, x1 = 570 + 110 + (i % 2) * 220, y1 = 1080 + 100 + Math.floor(i / 2) * 120; smallVinyl(i, lerp(x0, x1, mv), lerp(y0, y1, mv), 54); }
+  sourceV('SOURCES: AP, DEADLINE · ACQUISITION ANNOUNCED JUNE 30, 2019', wt(4, 'reported'));
+  ctx.restore(); }
+// 6 — NO ADVANCE NOTICE
+function v6() { paperV(); ctx.save(); push4();
+  sticker('taylor', 540, 1300, 900, P(5).s - .2, -.02);
+  card(80, 1340, 920, 220, P(5).s - .05, () => { typed('Swift said she had', 120, 1430, P(5).s, 40, { size: 54, weight: 800 }); typed('no advance notice.', 120, 1510, wt(5, 'had'), 40, { size: 54, weight: 800 }); if (S() > wt(5, 'no')) hlWord('no advance notice.', 'no advance notice', 120, 1510, 54, wt(5, 'no') - .05, 800); });
+  ctx.restore(); }
+// 7 — SOLD AGAIN: SHAMROCK
+function v7() { paperV(); ctx.save(); push4();
+  kin('A YEAR LATER', 60, 250, P(6).s - .05, { size: 110 }); kin('sold again.', 60, 350, wt(6, 'sold') - .1, { size: 80, weight: 700 }); hlWord('sold again.', 'sold again', 60, 350, 80, wt(6, 'sold'), 700);
+  const mv = eIO(st(wt(6, 'shamrock') - .2, wt(6, 'shamrock') + .6));
+  compBox(70, 560, 440, 440, 'ITHACA', P(6).s, INKV); compBox(570, 1080, 440, 440, 'SHAMROCK CAPITAL', wt(6, 'investment') - .1, MARK);
+  markerArrow(400, 1010, 640, 1070, wt(6, 'sold') + .1);
+  for (let i = 0; i < 6; i++) { const x0 = 180 + (i % 2) * 220, y0 = 660 + Math.floor(i / 2) * 120, x1 = 680 + (i % 2) * 220, y1 = 1180 + Math.floor(i / 2) * 120; smallVinyl(i, lerp(x0, x1, mv), lerp(y0, y1, mv), 54); }
+  hand('investment firm', 300, 1250, wt(6, 'investment'), { size: 56, col: INKV });
+  ctx.restore(); }
+// 8 — SHE WROTE THE SONGS
+function v8() { paperV(); ctx.save(); push4();
+  kin('But she wrote the songs.', 60, 260, P(7).s - .05, { size: 76 }); hlWord('But she wrote the songs.', 'wrote the songs', 60, 260, 76, wt(7, 'written') - .05, 900);
+  card(70, 420, 430, 560, wt(7, 'written') - .1, () => { ctx.font = `900 44px ${SANS}`; ctx.fillStyle = INKV; ctx.fillText('THE SONGS', 110, 500); ctx.strokeStyle = '#bbb'; ctx.lineWidth = 3; for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.moveTo(110, 570 + i * 52); ctx.lineTo(460, 570 + i * 52); ctx.stroke(); }
+    ctx.font = `700 46px ${HAND}`; ctx.fillStyle = '#2f55c9'; ['Love Story', 'Shake It Off', 'All Too Well', '...'].forEach((t, i) => ctx.fillText(t, 120, 560 + i * 104)); });
+  card(580, 420, 430, 560, wt(7, 'written') + .1, () => { ctx.font = `900 44px ${SANS}`; ctx.fillStyle = INKV; ctx.fillText('THE MASTERS', 620, 500); smallVinyl(2, 795, 720, 140, { gray: 1 }); padlock(900, 620, .9, -1); ctx.font = `600 32px ${SANS}`; ctx.fillStyle = '#777'; ctx.fillText('owned by others', 640, 940); });
+  markerArrow(285, 1010, 540, 1260, wt(7, 'record') - .1);
+  const p = st(wt(7, 'record'), wt(7, 'record') + .3); if (p > 0) { smallVinyl(1, 700, 1360, 150 * p, { fast: true }); hand('record them again', 700, 1600, wt(7, 'again') - .1, { size: 64, col: MARK }); }
+  ctx.restore(); }
+// 9 — TAYLOR'S VERSIONS
+function v9() { paperV(); ctx.save(); push4();
+  kin("TAYLOR'S VERSION", 60, 250, P(8).s - .05, { size: 86 }); highlight(48, 172, tw4("TAYLOR'S VERSION", 86, 900) + 24, 94, wt(8, 'taylor') - .05, .4);
+  const at = [wt(8, 'fearless'), wt(8, 'red'), wt(8, 'speak'), wt(8, 'nineteen')], yrs = ['2021', '2021', '2023', '2023'], idx = [1, 3, 2, 4];
+  for (let k = 0; k < 6; k++) { const [x, y] = GRID(k); const j = idx.indexOf(k); const on = j >= 0 ? st(at[j], at[j] + .3) : 0;
+    smallVinyl(k, x, y - 60, 140, { gray: j >= 0 ? 1 - on : 1, alpha: j >= 0 ? 1 : .5, fast: on > 0 }); if (j < 0) padlock(x + 100, y - 160, .9, -1);
+    if (on > 0) { hand("Taylor's Version", x, y + 120, at[j], { size: 40, col: MARK, rot: -.04 }); hand(yrs[j], x, y + 162, at[j] + .05, { size: 38, col: MARK, rot: -.04 }); } }
+  sourceV('FEARLESS & RED (TAYLOR\'S VERSION) 2021 · SPEAK NOW & 1989 (TAYLOR\'S VERSION) 2023', P(8).s + .5);
+  ctx.restore(); }
+// 10 — FANS SWITCHED (illustration)
+function v10() { paperV(); ctx.save(); push4();
+  kin('Many fans switched', 60, 260, P(9).s - .05, { size: 82 }); kin('to the new versions.', 60, 360, wt(9, 'new') - .1, { size: 82 }); hlWord('to the new versions.', 'new versions', 60, 360, 82, wt(9, 'new'), 900);
+  smallVinyl(1, 250, 900, 170, { gray: 1 }); hand('original', 250, 1120, P(9).s, { size: 54, col: '#777' });
+  smallVinyl(1, 830, 900, 170, { fast: true }); hand("Taylor's Version", 830, 1120, P(9).s + .1, { size: 54, col: MARK });
+  const r = rng(12), go = st(wt(9, 'switched') - .1, P(9).e + .4);
+  for (let i = 0; i < 18; i++) { const sx = 150 + r() * 220, sy = 1300 + r() * 300, ex = 730 + r() * 220, k = clamp(go * 1.6 - i * .04); person4(lerp(sx, ex, eIO(k)), sy, .8, k > .5 ? '#c7303a' : '#9a9a9a'); }
+  hand('(illustration)', 920, 1650, P(9).s + .3, { size: 36, col: '#999', rot: 0 });
+  ctx.restore(); }
+// 11 — MAY 2025: BOUGHT BACK
+function v11() { paperV(); ctx.save(); push4();
+  kin('MAY 2025', 60, 250, P(10).s - .05, { size: 130 });
+  kin('She bought them back.', 60, 360, wt(10, 'bought') - .1, { size: 80 }); hlWord('She bought them back.', 'bought them back', 60, 360, 80, wt(10, 'bought'), 900);
+  const ok = st(wt(10, 'back') - .1, wt(10, 'back') + .4);
+  for (let k = 0; k < 6; k++) { const [x, y] = GRID(k); smallVinyl(k, x, y - 40, 140, { fast: ok > .5 }); if (ok < .5) padlock(x + 100, y - 140, .9, -1); else openLock(x + 100, y - 140, .9, wt(10, 'back') + k * .05); }
+  markerCircle(540, 1170, 520, 380, wt(10, 'masters') + .1, '#2f9e5b');
+  hand('price never disclosed', 540, 1585, wt(10, 'price') - .1, { size: 60, col: INKV, rot: -.02 });
+  sourceV('SOURCES: DEADLINE, ROLLING STONE · MAY 30, 2025', wt(10, 'price'));
+  ctx.restore(); }
+// 12 — THE ANSWER
+function v12() { paperV(); ctx.save(); push4();
+  kin('So why record', 60, 260, P(11).s - .05, { size: 80, weight: 700 }); kin('the same albums twice?', 60, 350, wt(11, 'same') - .1, { size: 80, weight: 700 });
+  sticker('taylor', 540, 1360, 800, wt(11, 'because') - .3, .02);
+  card(70, 1380, 940, 250, wt(11, 'because') - .1, () => { typed('It was the only way', 110, 1470, wt(11, 'because'), 36, { size: 62, weight: 900 }); typed('to own her own work.', 110, 1560, wt(11, 'only') + .2, 36, { size: 62, weight: 900 });
+    if (S() > wt(11, 'own')) hlWord('to own her own work.', 'own her own work', 110, 1560, 62, wt(11, 'own') - .05, 900); });
+  ctx.restore(); }
+
+TRANS.blurcut = function (e, A, B) { const bl = Math.sin(e * Math.PI) * 26; ctx.save(); ctx.filter = `blur(${bl.toFixed(1)}px)`; (e < .5 ? A : B)(); ctx.restore(); };
+TRANS.slide4 = function (e, A, B) { const k = Math.floor(eIO(e) * 8) / 8; ctx.save(); ctx.translate(-k * 1080, 0); A(); ctx.restore(); ctx.save(); ctx.translate((1 - k) * 1080, 0); B(); ctx.restore(); };
+function buildSeq() { const b = (i, l = .2) => P(i).s - l;
+  return [{ fn: v1, end: b(1), tr: 'blurcut', d: .5 }, { fn: v2, end: b(2), tr: 'slide4', d: .5 }, { fn: v3, end: b(3), tr: 'blurcut', d: .5 }, { fn: v4, end: b(4), tr: 'slide4', d: .5 },
+    { fn: v5, end: b(5), tr: 'blurcut', d: .5 }, { fn: v6, end: b(6), tr: 'slide4', d: .5 }, { fn: v7, end: b(7), tr: 'blurcut', d: .5 }, { fn: v8, end: b(8), tr: 'slide4', d: .5 },
+    { fn: v9, end: b(9), tr: 'blurcut', d: .5 }, { fn: v10, end: b(10), tr: 'slide4', d: .5 }, { fn: v11, end: b(11), tr: 'blurcut', d: .5 }, { fn: v12 }]; }
+</script>
+</body></html>

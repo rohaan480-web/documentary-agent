@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="geo/world.js"></script>
+<script src="build/env.js"></script>
+<script src="doc-kit.js"></script>
+<script src="toon-kit.js"></script>
+<script src="comic-kit.js"></script>
+<script src="comic-props.js"></script>
+<script>
+/* STYLE 3 — CUTE COMIC. "Rocket Four": a dramatized comic about Elon Musk's early years.
+   Cast voices: narrator (bf_emma), friend (af_sky), investor (bm_lewis), mission control (am_fenrir), engineers (am_puck).
+   Elon never speaks in a synthetic voice; his only line is a real 2005 quote, read by the narrator. */
+const CONFIG = { corners: null, film: false, vignette: false, palette: {}, fonts: ['400 80px Bangers', '700 40px "Comic Neue"', '700 40px Fredoka'] };
+const ASSETS = {};
+const ELON = { skin: '#ffe0c7', hair: '#6b4a2e', hairStyle: 'spiky', outfit: '#2b2140' };
+const KID = { skin: '#ffe0c7', hair: '#a8774f', hairStyle: 'spiky', outfit: '#4d96ff' };
+const nar = (i, x = 50, y = 90, w = 980, size = 40) => narrate(TM[i].text.replace('nineteen eighty three', '1983').replace('twelve year old', '12-year-old').replace('three hundred and seven million', '$307 million').replace('one and a half billion', '$1.5 billion').replace('two thousand eight', '2008').replace('He once said: failure', 'He once said: "Failure').replace('innovating.', 'innovating."'), x, y, w, P(i).s, P(i).e - P(i).s - .2, size);
+
+// PAGE 1 — 1983: the kid and his game / the friend can't believe it
+function pg1() { c2 = ctx; page(); tagDramatized();
+  popAt(540, 230, 0, () => comicTitle('ROCKET FOUR', 0, 0, 140), .5);
+  nar(0, 50, 340, 980, 40);
+  panel(40, 520, 1000, 640, '#d6efff', () => { speedLines(540, 900, 36, 'rgba(255,255,255,.7)', 200, 1200);
+    c2.fillStyle = '#ffe3b3'; c2.fillRect(40, 1060, 1000, 120);
+    computer(650, 1000, .95, T); groundShadow(300, 1095, 110);
+    const coded = wt(0, 'coded'); chibi(300, 1095, .78, { ...KID, eyes: T > coded ? 'stars' : 'normal', mouth: T > coded ? 'open' : 'smile', arms: [-40, -20], bob: bobFor('x', 0) + Math.abs(Math.sin(T * 6)) * 4, blink: blinkNow() });
+    if (T > coded) { sparkle(160, 640, pop(coded) * .9); sparkle(470, 620, pop(coded + .15) * .6); }
+  });
+  panel(40, 1200, 1000, 600, '#ffe3e5', () => { speedLines(540, 1560, 44, 'rgba(255,90,95,.18)', 150, 1300); c2.fillStyle = '#f4c7b0'; c2.fillRect(40, 1720, 1000, 100);
+    const t1 = P(1).s; groundShadow(330, 1735, 95); groundShadow(760, 1735, 95);
+    chibi(330, 1735, .72, { skin: '#c98b5e', hair: '#2b2140', hairStyle: 'curly', outfit: '#9b7bff', eyes: T > t1 ? 'shock' : 'normal', mouth: mouthFor('friend', 'smile'), arms: T > t1 ? [-150, -30] : [200, -20], bob: bobFor('friend'), blink: blinkNow(1) });
+    chibi(760, 1735, .72, { ...KID, eyes: 'happy', mouth: 'cat', arms: [210, -60], bob: Math.sin(T * 3) * 4 });
+    if (T > t1 - .1) speech(390, 1330, 560, 190, 'Wait… someone actually\nBOUGHT it?!', 330, 1470, 44);
+    if (T > wt(1, 'bought')) burst(820, 1330, 150, 80, 'SOLD!', '#fff', '#3ccf91', 70, 12, .08);
+  });
+}
+// PAGE 2 — leaving for Canada, then America (map)
+function pg2() { c2 = ctx; page(); tagDramatized(); nar(2, 50, 90, 980, 40);
+  panel(40, 400, 1000, 1240, '#bfe3ff', () => {
+    c2.fillStyle = '#9fd3ff'; c2.fillRect(40, 400, 1000, 1240);
+    const mx = -266, my = 388, mw = 2150, sx = mw / 1000;
+    c2.save(); c2.translate(mx, my); c2.scale(sx, sx); c2.translate(0, 66);
+    WORLD.forEach(c => c.p.forEach(pl => { c2.beginPath(); for (let i = 0; i < pl.length; i += 2) i ? c2.lineTo(pl[i], pl[i + 1]) : c2.moveTo(pl[i], pl[i + 1]); c2.closePath();
+      c2.fillStyle = c.n === 'Canada' ? '#ffd166' : c.n === 'United States of America' ? '#ff9ecb' : c.n === 'South Africa' ? '#3ccf91' : '#fff4e2'; c2.fill(); c2.lineWidth = 2.5 / sx; c2.strokeStyle = LINE; c2.stroke(); })); c2.restore();
+    const pt = (lon, lat) => { const [gx, gy] = geo(lon, lat); return [mx + gx * sx, my + (gy + 66) * sx]; };
+    const SA = pt(28.2, -25.7), CA = pt(-79.4, 43.7), US = pt(-118, 34.5);
+    const k1 = eIO(seg(T, P(2).s + .2, wt(2, 'canada') + .3)), k2 = eIO(seg(T, wt(2, 'america') - .3, wt(2, 'america') + .5));
+    const qb = (a, b, k, lift) => { const cx = (a[0] + b[0]) / 2, cy = Math.min(a[1], b[1]) - lift; return [(1 - k) * (1 - k) * a[0] + 2 * (1 - k) * k * cx + k * k * b[0], (1 - k) * (1 - k) * a[1] + 2 * (1 - k) * k * cy + k * k * b[1]]; };
+    c2.save(); c2.setLineDash([16, 14]); c2.lineWidth = 7; c2.strokeStyle = LINE; c2.beginPath(); for (let i = 0; i <= 40 * k1; i++) { const p = qb(SA, CA, i / 40, 380); i ? c2.lineTo(p[0], p[1]) : c2.moveTo(p[0], p[1]); } c2.stroke();
+    c2.beginPath(); for (let i = 0; i <= 40 * k2; i++) { const p = qb(CA, US, i / 40, 160); i ? c2.lineTo(p[0], p[1]) : c2.moveTo(p[0], p[1]); } c2.stroke(); c2.restore();
+    const pp = k2 > 0 ? qb(CA, US, k2, 160) : qb(SA, CA, k1, 380), pn = k2 > 0 ? qb(CA, US, Math.min(1, k2 + .02), 160) : qb(SA, CA, Math.min(1, k1 + .02), 380);
+    plane(pp[0], pp[1], .9, Math.atan2(pn[1] - pp[1], pn[0] - pp[0]));
+    [[SA, 'SOUTH AFRICA', P(2).s], [CA, 'CANADA', wt(2, 'canada')], [US, 'USA', wt(2, 'america')]].forEach(([p, l, at]) => { if (T > at) { circ(p[0], p[1], 14 * pop(at), '#ff3b5c', 5); popAt(p[0] + (l === 'SOUTH AFRICA' ? -150 : l === 'USA' ? 40 : 0), p[1] - 70, at, () => { c2.font = '52px Bangers'; c2.letterSpacing = '2px'; c2.textAlign = 'center'; c2.lineWidth = 10; c2.strokeStyle = LINE; c2.strokeText(l, 0, 0); c2.fillStyle = '#fff'; c2.fillText(l, 0, 0); }); } });
+    groundShadow(640, 1600, 100); chibi(640, 1600, .62, { ...KID, outfit: '#ff8a65', eyes: 'happy', mouth: 'open', arms: [140, -130], bob: Math.abs(Math.sin(T * 5)) * 8 }); suitcase(760, 1600, .8);
+    if (T > wt(2, 'building')) burst(330, 1520, 260, 90, "LET'S BUILD!", '#fff', '#4d96ff', 66, 14, -.06);
+  });
+}
+// PAGE 3 — the money / the investor
+function pg3() { c2 = ctx; page(); tagDramatized(); nar(3, 50, 90, 980, 40);
+  panel(40, 420, 1000, 720, '#e3fbe9', () => { speedLines(540, 820, 40, 'rgba(60,207,145,.18)', 180, 1200); c2.fillStyle = '#bfe8c9'; c2.fillRect(40, 1060, 1000, 100);
+    groundShadow(250, 1075, 100); chibi(250, 1075, .72, { ...ELON, eyes: 'happy', mouth: 'open', arms: [-140, -40], bob: Math.abs(Math.sin(T * 4)) * 6 });
+    const a1 = wt(3, 'three'), a2 = wt(3, 'one', 1);
+    if (T > a1) { popAt(620, 980, a1, () => moneyBag(0, 0, 1)); bigNumber('$307M', 640, 700, 120, '#3ccf91', a1 + .3); }
+    if (T > a2) { popAt(820, 1000, a2, () => moneyBag(0, 0, 1.25)); popAt(940, 1010, a2 + .1, () => moneyBag(0, 0, .9)); bigNumber('$1.5B', 860, 560, 140, '#ffd166', a2 + .3, .05);
+      for (let i = 0; i < 10; i++) { const r = rng(i * 7 + 2), x = 520 + r() * 480, y = ((T - a2) * 600 + r() * 600) % 700 + 420; coin(x, y, .8); } }
+  });
+  panel(40, 1180, 1000, 620, '#fff0d1', () => { c2.fillStyle = '#ffe1a8'; c2.fillRect(40, 1720, 1000, 100);
+    groundShadow(300, 1735, 100); chibi(300, 1735, .74, { skin: '#f1c8a5', hair: '#8a8a8a', hairStyle: 'bald', outfit: '#3d4a7a', eyes: 'normal', mouth: mouthFor('investor', 'smile'), arms: [150, -60], bob: bobFor('investor'), blink: blinkNow(2) });
+    if (T > P(4).s - .1) speech(420, 1290, 600, 170, "So… you'll retire on a\nbeach now, right?", 330, 1430, 42);
+    if (T > wt(4, 'beach')) thought(820, 1560, 170, 420, 1600, () => { c2.fillStyle = '#9fdcff'; c2.fillRect(640, 1420, 360, 300); c2.fillStyle = '#ffe1a8'; c2.fillRect(640, 1600, 360, 120); circ(900, 1470, 40, '#ffd166', 5);
+      c2.lineWidth = 8; c2.strokeStyle = LINE; c2.beginPath(); c2.moveTo(760, 1640); c2.lineTo(790, 1500); c2.stroke(); c2.beginPath(); c2.arc(790, 1500, 80, Math.PI, 0); c2.closePath(); shape('#ff5a5f', 6, false); });
+  });
+}
+// PAGE 4 — "Nope." All in on cars and rockets
+function pg4() { c2 = ctx; page(); tagDramatized(); nar(5, 50, 90, 980, 40);
+  panel(40, 360, 1000, 1440, '#ffe9f2', () => { speedLines(540, 1100, 48, 'rgba(255,90,140,.15)', 150, 1500); c2.fillStyle = '#f7cfe0'; c2.fillRect(40, 1700, 1000, 120);
+    const tn = wt(5, 'nope'), te = wt(5, 'electric'), tr = wt(5, 'rockets');
+    if (T > tn) burst(300, 520, 230, 100, 'NOPE!', '#fff', '#ff3b5c', 100, 14, -.08);
+    const push = eIO(seg(T, wt(5, 'bets'), wt(5, 'everything') + .5));
+    [0, 1, 2].forEach(i => moneyBag(lerp(240 + i * 90, 470 + i * 70, push), 1640 - (i === 1 ? 30 : 0), .8));
+    groundShadow(200, 1712, 110); chibi(200, 1712, .78, { ...ELON, eyes: 'normal', mouth: 'smile', arms: [-10, 10], tilt: .1 * push, blink: blinkNow(3) });
+    if (T > te) { popAt(560, 900, te, () => { rr(-210, -210, 420, 380, 24); shape('#fff', 8, true); car(0, 70, .95); c2.font = '64px Bangers'; c2.textAlign = 'center'; c2.fillStyle = LINE; c2.fillText('ELECTRIC CARS', 0, -130); }); }
+    if (T > tr) { popAt(820, 1260, tr, () => { rr(-190, -260, 380, 480, 24); shape('#fff', 8, true); rocket(0, 170, .75, { flame: .4 }); c2.font = '64px Bangers'; c2.textAlign = 'center'; c2.fillStyle = LINE; c2.fillText('ROCKETS', 0, -195); }); }
+    if (T > tr + .5) burst(560, 1500, 200, 80, 'ALL IN!', '#ffd166', '#ff3b5c', 72, 14, .05);
+  });
+}
+// PAGE 5 — countdown… KABOOM
+function pg5() { c2 = ctx; const kb = P(6).e + .25, kk = seg(T, kb, kb + .35);
+  const g = c2.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, '#ffcf9f'); g.addColorStop(1, '#ff9e8a'); c2.fillStyle = g; c2.fillRect(-100, -100, 1280, 2120); tagDramatized();
+  c2.fillStyle = '#e8b48a'; c2.fillRect(-100, 1560, 1280, 400); launchPad(540, 1560, 480);
+  const shake = T > kb && T < kb + .6 ? (rng(Math.floor(T * 30))() - .5) * 24 : 0; c2.save(); c2.translate(shake, shake * .5);
+  if (T < kb) rocket(540, 1560 - Math.max(0, (T - (kb - .5))) * 80, 1.2, { flame: T > kb - .6 ? 1 : 0 });
+  explosion(540, 1260, eBack(kk) * 1.6);
+  ['THREE', 'TWO', 'ONE'].forEach((w, i) => { const at = wt(6, w.toLowerCase()); if (T > at && T < (i < 2 ? wt(6, ['two', 'one'][i]) : kb)) bigNumber(String(3 - i), 540, 560, 360, '#fff', at, 0); });
+  if (T > kb) burst(540, 640, 400, 190, 'KABOOM!', '#ffd166', '#ff3b5c', 150, 18, -.08);
+  c2.restore();
+  if (T > kb + .4) { groundShadow(180, 1830, 90); chibi(180, 1830, .55, { ...ELON, eyes: 'shock', mouth: 'wavy', sweat: true, arms: [-150, -30] }); }
+}
+// PAGE 6 — fail ×3 / almost broke
+function pg6() { c2 = ctx; page(); tagDramatized(); nar(7, 50, 90, 980, 40);
+  [0, 1, 2].forEach(i => { const at = wt(7, ['one', 'two', 'three'][i]); if (T < at - .2) return; const x = 60 + i * 330;
+    panel(x, 330, 300, 460, '#ffe3e5', () => { c2.fillStyle = '#f4c7b0'; c2.fillRect(x, 700, 300, 100); explosion(x + 150, 560, .55 + pop(at) * .1); rocket(x + 150, 720, .35, { tint: '#c9c3e8' }); });
+    xMark(x + 150, 560, .9, at + .2);
+    popAt(x + 150, 830, at, () => { c2.font = '64px Bangers'; c2.textAlign = 'center'; c2.lineWidth = 10; c2.strokeStyle = LINE; c2.strokeText('#' + (i + 1), 0, 0); c2.fillStyle = '#fff'; c2.fillText('#' + (i + 1), 0, 0); }); });
+  if (T > P(8).s - .2) { nar(8, 50, 920, 980, 40);
+    panel(40, 1080, 1000, 720, '#efeaff', () => { c2.fillStyle = '#d9d0f5'; c2.fillRect(40, 1720, 1000, 100);
+      const d = eIO(seg(T, wt(8, 'both'), P(8).e + .4)); battery(560, 1200, 'TESLA', 1 - .9 * d, P(8).s); battery(560, 1360, 'SPACEX', 1 - .92 * d, P(8).s + .15);
+      wallet(880, 1640, .6); if (T > wt(8, 'broke')) moth(880 + Math.sin(T * 2) * 60, 1480 - (T - wt(8, 'broke')) * 120, .9);
+      groundShadow(230, 1735, 100); chibi(230, 1735, .72, { ...ELON, eyes: 'worried', mouth: 'wavy', sweat: true, arms: [230, -50], blink: blinkNow(4) });
+    }); }
+}
+// PAGE 7 — the real quote
+function pg7() { c2 = ctx; page('#fff3d6'); tagDramatized();
+  panel(40, 120, 1000, 1680, '#fff8ec', () => { speedLines(540, 1500, 40, 'rgba(255,209,102,.25)', 200, 1600);
+    c2.fillStyle = '#ffe1a8'; c2.fillRect(40, 1700, 1000, 120); groundShadow(540, 1712, 140);
+    chibi(540, 1712, 1.0, { ...ELON, eyes: 'normal', mouth: 'smile', arms: [-100, 30], look: -.3, blink: blinkNow(5) });
+    const q = 'Failure is an option here. If things are not failing, you are not innovating.';
+    const t0 = wt(9, 'failure') - .1, n = Math.floor(q.length * clamp((T - t0) / Math.max(.5, P(9).e - t0)));
+    if (T > P(9).s - .1) { const k = pop(P(9).s - .1); c2.save(); c2.translate(540, 560); c2.scale(k, k); c2.translate(-540, -560);
+      c2.beginPath(); c2.ellipse(540, 560, 470, 330, 0, 0, Math.PI * 2); c2.moveTo(560, 880); c2.lineTo(600, 1060); c2.lineTo(660, 870); shape('#fff', INKW, true); c2.beginPath(); c2.ellipse(540, 560, 464, 324, 0, 0, Math.PI * 2); c2.fillStyle = '#fff'; c2.fill();
+      c2.font = '700 58px "Comic Neue"'; c2.fillStyle = LINE; c2.textAlign = 'center'; c2.textBaseline = 'middle'; const ls = wrap('"' + q + '"', 760); let left = n + 1;
+      ls.forEach((l, i) => { c2.fillText(l.slice(0, Math.max(0, left)), 540, 410 + i * 74); left -= l.length + 1; }); c2.restore(); }
+    popAt(540, 1000, P(9).s + .4, () => { rr(-280, -34, 560, 68, 34); shape('#2b2140', 0, false); c2.font = '700 30px "Comic Neue"'; c2.textAlign = 'center'; c2.textBaseline = 'middle'; c2.fillStyle = '#fff'; c2.fillText('REAL QUOTE · FAST COMPANY, 2005', 0, 2); });
+    if (T > wt(9, 'innovating')) { sparkle(200, 300, 1.1); sparkle(900, 320, .8); }
+  });
+}
+// PAGE 8 — rocket four: countdown, launch, orbit, cheering
+function pg8() { c2 = ctx; const lo = P(10).e + .1, cam = eIO(seg(T, lo + .2, lo + 1.6));
+  c2.save(); c2.translate(0, cam * 2400);
+  const g = c2.createLinearGradient(0, -2400, 0, 1920); g.addColorStop(0, '#0d1033'); g.addColorStop(.5, '#3a3f8f'); g.addColorStop(1, '#ffcf9f'); c2.fillStyle = g; c2.fillRect(-100, -2500, 1280, 4500);
+  c2.save(); c2.translate(0, -2400); stars(5, 90); c2.restore();
+  c2.fillStyle = '#e8b48a'; c2.fillRect(-100, 1560, 1280, 400); launchPad(540, 1560, 480);
+  const ry = T < lo ? 1560 : 1560 - Math.pow(T - lo, 1.6) * 900;
+  rocket(540, ry, 1.2, { flame: T > lo - .5 ? 1.3 : 0 });
+  if (T > lo) for (let i = 0; i < 8; i++) puff(540 + (i - 4) * 70 + Math.sin(i) * 20, 1560 - (T - lo) * 60 * (i % 3), 50 + (T - lo) * 30, '#f3eff8');
+  c2.restore();
+  ['THREE', 'TWO', 'ONE'].forEach((w, i) => { const at = wt(10, w.toLowerCase()); if (T > at && T < (i < 2 ? wt(10, ['two', 'one'][i]) : lo + .3)) bigNumber(String(3 - i), 540, 560, 360, '#fff', at, 0); });
+  if (T < wt(10, 'three')) bigNumber('ROCKET #4', 540, 560, 150, '#ffd166', P(10).s - .1, -.04);
+  if (cam > .95) { const orb = seg(T, lo + 1.6, P(11).e + .5); c2.save(); c2.fillStyle = '#4d96ff'; c2.beginPath(); c2.arc(540, 2350, 1050, 0, 7); c2.fill(); c2.lineWidth = 10; c2.strokeStyle = LINE; c2.stroke(); c2.fillStyle = '#3ccf91'; c2.beginPath(); c2.ellipse(380, 1400, 260, 90, -.2, 0, 7); c2.fill(); c2.restore();
+    const a = -Math.PI / 2 - .9 + orb * 1.8; rocket(540 + Math.cos(a) * 1200, 2350 + Math.sin(a) * 1200 - 40, .5, { rot: a + Math.PI, flame: .6 }); }
+  if (T > P(11).s - .1) { burst(540, 520, 380, 170, 'ORBIT!', '#ffd166', '#ff3b5c', 160, 18, -.05); sparkle(230, 330, 1.2); sparkle(860, 330, 1); sparkle(900, 700, .7);
+    popAt(540, 1500, P(11).s - .1, () => { c2.translate(-540, -1500); panel(140, 1240, 800, 520, '#d6efff', () => { c2.fillStyle = '#bfe3ff'; c2.fillRect(140, 1640, 800, 140);
+      [[330, '#ffd166', 'curly', '#c98b5e'], [540, '#ff8a65', 'bob', '#ffe0c7'], [750, '#3ccf91', 'spiky', '#8d5a3b']].forEach(([x, oc, hs, sk], i) => { groundShadow(x, 1662, 70); chibi(x, 1662 - Math.abs(Math.sin(T * 8 + i)) * 30, .5, { skin: sk, hair: '#2b2140', hairStyle: hs, outfit: oc, eyes: 'happy', mouth: 'open', arms: [-140, -40] }); }); }); }); }
+  tagDramatized();
+}
+// PAGE 9 — NASA hires SpaceX (space station)
+function pg9() { c2 = ctx; c2.fillStyle = '#121540'; c2.fillRect(-100, -100, 1280, 2120); stars(11, 110); tagDramatized();
+  narrate('Months later, NASA hires SpaceX to fly cargo to the space station.', 50, 90, 980, P(12).s, P(12).e - P(12).s - .2, 40);
+  station(600, 900, 1.3); const d = eIO(seg(T, P(12).s + .3, wt(12, 'station')));
+  rocket(lerp(150, 480, d), lerp(1500, 1010, d), .45, { rot: lerp(.3, Math.PI / 2 - .1, d), flame: 1 - d * .8 });
+  if (T > wt(12, 'hires')) burst(330, 1500, 220, 90, 'HIRED!', '#fff', '#3ccf91', 90, 14, -.06);
+  if (T > wt(12, 'station')) { sparkle(760, 820, 1); sparkle(460, 960, .7); }
+}
+// PAGE 10 — rockets land themselves / richest on Earth
+function pg10() { c2 = ctx; page('#ffe9d6'); tagDramatized(); nar(13, 50, 90, 980, 40);
+  panel(40, 360, 1000, 760, '#bfe3ff', () => { c2.fillStyle = '#e8b48a'; c2.fillRect(40, 1000, 1000, 120); launchPad(540, 1000, 360);
+    const l = eOutQ(seg(T, P(13).s, wt(13, 'themselves') + .2)); rocket(540, lerp(420, 1000, l), .8, { flame: 1.1 - l * .9 });
+    if (l > .98) { puff(430, 990, 40, '#f3eff8'); puff(650, 990, 44, '#f3eff8'); burst(800, 560, 170, 70, 'TOUCHDOWN!', '#fff', '#4d96ff', 54, 12, .06); } });
+  panel(40, 1160, 1000, 640, '#fff0d1', () => { speedLines(540, 1520, 44, 'rgba(255,209,102,.35)', 150, 1200); c2.fillStyle = '#ffe1a8'; c2.fillRect(40, 1720, 1000, 100);
+    const tr = wt(13, 'richest'); groundShadow(540, 1735, 110);
+    chibi(540, 1735, .78, { ...ELON, eyes: T > tr ? 'happy' : 'normal', mouth: T > tr ? 'open' : 'smile', arms: T > tr ? [-150, -30] : [200, -20], bob: T > tr ? Math.abs(Math.sin(T * 6)) * 8 : 0, blink: blinkNow(6) });
+    if (T > tr) { const k = pop(tr, .4); crown(540, 1735 - .78 * 560 - 20 - (1 - k) * 200, .9); burst(820, 1330, 200, 90, '#1 RICHEST', '#ffd166', '#ff3b5c', 64, 14, .07); sparkle(250, 1300, 1); }
+  });
+}
+// PAGE 11 — the moral: 4 rockets
+function pg11() { c2 = ctx; page('#f3efff'); tagDramatized(); nar(14, 50, 90, 980, 40);
+  const tr = wt(14, 'remembers'), tn = wt(14, 'nobody');
+  panel(40, 480, 1000, 1320, '#ffffff', () => { c2.fillStyle = '#e9e2f5'; c2.fillRect(40, 1560, 1000, 240);
+    for (let i = 0; i < 4; i++) { const x = 175 + i * 243, at = P(14).s + .2 + i * .15; if (T < at) continue; const four = i === 3, dim = four ? 0 : seg(T, tn, tn + .6);
+      popAt(x, 1560, at, () => rocket(0, 0, four ? .72 + .08 * seg(T, tr, tr + .4) : .62 - .08 * dim, { tint: four ? null : (dim > .1 ? '#c9c3e8' : null), glow: four ? seg(T, tr, tr + .5) : 0 }));
+      popAt(x, 1660, at, () => { c2.font = '72px Bangers'; c2.textAlign = 'center'; c2.lineWidth = 10; c2.strokeStyle = LINE; c2.strokeText('#' + (i + 1), 0, 0); c2.fillStyle = four ? '#ffd166' : '#fff'; c2.fillText('#' + (i + 1), 0, 0); });
+      if (!four) xMark(x, 1300, .7, tn + .1 + i * .12); }
+    if (T > tr) { sparkle(920, 820, 1.1); burst(700, 700, 230, 90, 'REMEMBERED', '#ffd166', '#ff3b5c', 58, 14, -.05); }
+    if (T > tn + .4) burst(330, 950, 200, 80, 'FORGOTTEN', '#fff', '#8b95a8', 52, 12, .06);
+  });
+}
+// PAGE 12 — what's your rocket four?
+function pg12() { c2 = ctx; page('#fff8ec'); tagDramatized();
+  panel(40, 120, 1000, 1680, '#d6efff', () => { speedLines(540, 1300, 50, 'rgba(255,255,255,.7)', 200, 1600); c2.fillStyle = '#bfe3ff'; c2.fillRect(40, 1660, 1000, 160);
+    groundShadow(540, 1690, 120);
+    chibi(540, 1690, .85, { ...ELON, eyes: (T % 2.4) < .4 && T > wt(15, 'four') ? 'happy' : 'normal', mouth: 'cat', arms: [-20, 160], bob: Math.abs(Math.sin(T * 3)) * 6, blink: blinkNow(7) });
+    if (T > P(15).s - .1) speech(540, 420, 760, 260, "What's YOUR\nrocket #4?", 520, 760, 76);
+    commentBox(540, 960, 760, wt(15, 'tell') - .1, 'Tell me in the comments!');
+    if (T > wt(15, 'comments')) comicTitle('THE END', 540, 1170, 120, '#ff9ecb', .04);
+  });
+}
+
+// ---------- comic transitions ----------
+TRANS.flip = function (e, A, B) {   // page turn: A folds away to the left, B unfolds
+  if (e < .5) { const k = 1 - eIn(e * 2); ctx.save(); ctx.translate(0, 0); ctx.scale(Math.max(.001, k), 1); A(); ctx.restore(); ctx.fillStyle = `rgba(43,33,64,${(1 - k) * .35})`; ctx.fillRect(0, 0, 1080 * k, 1920); }
+  else { const k = eOutQ((e - .5) * 2); ctx.save(); ctx.translate(1080 * (1 - k), 0); ctx.scale(Math.max(.001, k), 1); B(); ctx.restore(); }
+};
+TRANS.iris = function (e, A, B) {   // circle closes on A, opens on B
+  const r = e < .5 ? lerp(1300, 0, eIn(e * 2)) : lerp(0, 1300, eOutQ((e - .5) * 2));
+  ctx.fillStyle = '#2b2140'; ctx.fillRect(-100, -100, 1280, 2120); ctx.save(); ctx.beginPath(); ctx.arc(540, 960, Math.max(1, r), 0, 7); ctx.clip(); (e < .5 ? A : B)(); ctx.restore();
+  ctx.lineWidth = 14; ctx.strokeStyle = '#2b2140'; ctx.beginPath(); ctx.arc(540, 960, Math.max(1, r), 0, 7); ctx.stroke();
+};
+TRANS.popin = function (e, A, B) { A(); const k = eBack(e); ctx.save(); ctx.translate(540, 960); ctx.scale(Math.max(.001, k), Math.max(.001, k)); ctx.rotate((1 - e) * .2); ctx.translate(-540, -960); B(); ctx.restore(); };
+
+function buildSeq() {
+  const b = (i, lead = .15) => P(i).s - lead;
+  return [
+    { fn: pg1, end: b(2), tr: 'flip', d: .5 },
+    { fn: pg2, end: b(3), tr: 'iris', d: .6 },
+    { fn: pg3, end: b(5), tr: 'flip', d: .5 },
+    { fn: pg4, end: b(6), tr: 'popin', d: .45 },
+    { fn: pg5, end: b(7), tr: 'flip', d: .5 },
+    { fn: pg6, end: b(9), tr: 'iris', d: .6 },
+    { fn: pg7, end: b(10), tr: 'popin', d: .45 },
+    { fn: pg8, end: b(12), tr: 'iris', d: .6 },
+    { fn: pg9, end: b(13), tr: 'flip', d: .5 },
+    { fn: pg10, end: b(14), tr: 'popin', d: .45 },
+    { fn: pg11, end: b(15), tr: 'iris', d: .6 },
+    { fn: pg12 },
+  ];
+}
+</script>
+</body></html>

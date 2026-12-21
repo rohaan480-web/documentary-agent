@@ -1,0 +1,31 @@
+{
+  "_help": "Times: number | 'phrase:i' | 'end:i' | 'word:i:prefix' (+/- offset). Files live in sfx/<name>.mp3 — see references/sound-design.md for what to download.",
+  "echo": 0.10,
+  "music_gain": 0.18,
+  "music": {"groove_in": 1, "breakdown": 4, "back_in": 5, "last": 8},
+  "ambience": "projector_loop",
+  "ambience_gain": 0.07,
+  "tick_trim": [0.2, 0.42],
+  "cues": [
+    {"type": "sfx", "sfx": "projector_click", "at": 0.02, "gain": 0.5, "align": "peak", "trim": [0, 0.7]},
+    {"type": "typing", "at": 0.15, "dur": 0.55},
+    {"type": "counter", "from": "word:0:four-0.05", "to": "word:0:billion+0.1", "n": 16, "gain": 0.5},
+    {"type": "sfx", "sfx": "kaching", "at": "word:0:billion+0.02", "gain": 0.3, "align": "peak"},
+    {"type": "sfx", "sfx": "whoosh_soft", "at": "phrase:2-0.12", "gain": 0.4, "align": "peak", "trim": [0, 0.56]},
+    {"type": "sfx", "sfx": "pop_bubble", "at": "word:2:movie+0.1", "gain": 0.45, "pitch": 0.7},
+    {"type": "sfx", "sfx": "pop_bubble", "at": "word:2:album+0.1", "gain": 0.45, "pitch": 0.7},
+    {"type": "sfx", "sfx": "pop_bubble", "at": "word:2:record+0.1", "gain": 0.45, "pitch": 0.7},
+    {"type": "sfx", "sfx": "boom_heavy", "at": "word:3:ever", "gain": 0.65, "align": "peak"},
+    {"type": "sfx", "sfx": "whoosh_soft", "at": "phrase:4-0.12", "gain": 0.4, "align": "peak", "trim": [1.45, 2.5]},
+    {"type": "sfx", "sfx": "glitch", "at": "word:4:scary+0.05", "gain": 0.3, "trim": [0, 0.6]},
+    {"type": "sfx", "sfx": "boom_low", "at": "word:4:part", "gain": 0.4, "align": "peak"},
+    {"type": "sfx", "sfx": "projector_click", "at": "phrase:5-0.1", "gain": 0.6, "align": "peak", "trim": [0, 0.7]},
+    {"type": "typing", "at": "phrase:5-0.05", "dur": 1.2, "gain": 0.5},
+    {"type": "sfx", "sfx": "whip", "at": "phrase:6-0.1", "gain": 0.32, "align": "peak", "trim": [0, 0.95]},
+    {"type": "sfx", "sfx": "pop_glass", "at": "word:6:event-0.05", "gain": 0.22, "pitch": 0.8, "trim": [0.5, 0.69]},
+    {"type": "sfx", "sfx": "pop_glass", "at": "word:6:casualty-0.05", "gain": 0.22, "pitch": 0.8, "trim": [0.5, 0.69]},
+    {"type": "sfx", "sfx": "whoosh_med", "at": "phrase:7-0.12", "gain": 0.45, "align": "peak"},
+    {"type": "sfx", "sfx": "cymbal_swell", "at": "word:8:bar", "gain": 0.35, "align": "peak"},
+    {"type": "sfx", "sfx": "boom_heavy", "at": "word:8:became+0.05", "gain": 0.7, "align": "peak"}
+  ]
+}

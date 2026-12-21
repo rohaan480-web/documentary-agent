@@ -1,0 +1,455 @@
+{
+ "echo": 0.0,
+ "music_file": "music/comic_bed.mp3",
+ "music_gain": 0.15,
+ "music": {
+  "groove_in": 0,
+  "breakdown": 8,
+  "back_in": 10,
+  "last": 15
+ },
+ "ambience": null,
+ "cues": [
+  {
+   "type": "sfx",
+   "sfx": "s3_marimba_up",
+   "at": 0.15,
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "word:0:coded",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_twinkle",
+   "at": "word:0:coded+0.1",
+   "gain": 0.35,
+   "trim": [
+    0,
+    1.2
+   ]
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_boing",
+   "at": "phrase:1-0.05",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_coins",
+   "at": "word:1:bought",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_marimba_hit",
+   "at": "word:1:bought+0.1",
+   "gain": 0.35
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_page",
+   "at": "phrase:2-0.15",
+   "gain": 0.6
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_slideup",
+   "at": "phrase:2+0.2",
+   "gain": 0.35
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "word:2:canada",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "word:2:america",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_marimba_hit",
+   "at": "word:2:building",
+   "gain": 0.35
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_slideup",
+   "at": "phrase:3-0.15",
+   "gain": 0.3
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_coins",
+   "at": "word:3:three",
+   "gain": 0.55
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_coins",
+   "at": "word:3:one:1",
+   "gain": 0.6
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_marimba_up",
+   "at": "word:3:billion",
+   "gain": 0.3
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "phrase:4-0.05",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_twinkle",
+   "at": "word:4:beach",
+   "gain": 0.3,
+   "trim": [
+    0,
+    1.2
+   ]
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_page",
+   "at": "phrase:5-0.15",
+   "gain": 0.6
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_boing",
+   "at": "word:5:nope",
+   "gain": 0.45
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_coins",
+   "at": "word:5:bets",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "word:5:electric",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "word:5:rockets",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_marimba_hit",
+   "at": "word:5:rockets+0.5",
+   "gain": 0.35
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_boing",
+   "at": "phrase:6-0.15",
+   "gain": 0.35
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_beep",
+   "at": "word:6:three",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_beep",
+   "at": "word:6:two",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_beep",
+   "at": "word:6:one",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_launch",
+   "at": "end:6-0.4",
+   "gain": 0.35,
+   "trim": [
+    0,
+    1.2
+   ]
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_kaboom",
+   "at": "end:6+0.25",
+   "gain": 0.8,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_page",
+   "at": "phrase:7-0.15",
+   "gain": 0.6
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_kaboom",
+   "at": "word:7:one",
+   "gain": 0.28,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "word:7:one+0.2",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_kaboom",
+   "at": "word:7:two",
+   "gain": 0.28,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "word:7:two+0.2",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_kaboom",
+   "at": "word:7:three",
+   "gain": 0.28,
+   "align": "peak"
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "word:7:three+0.2",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_fail",
+   "at": "phrase:8+0.2",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_slideup",
+   "at": "word:8:broke",
+   "gain": 0.25,
+   "pitch": 0.8
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_twinkle",
+   "at": "phrase:9",
+   "gain": 0.3,
+   "trim": [
+    0,
+    1.2
+   ]
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_twinkle",
+   "at": "word:9:innovating",
+   "gain": 0.3,
+   "trim": [
+    0,
+    1.2
+   ]
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_boing",
+   "at": "phrase:10-0.15",
+   "gain": 0.35
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_beep",
+   "at": "word:10:three",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_beep",
+   "at": "word:10:two",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_beep",
+   "at": "word:10:one",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_launch",
+   "at": "end:10-0.3",
+   "gain": 0.7
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_rocket_swish",
+   "at": "end:10+0.4",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_cheer",
+   "at": "phrase:11-0.1",
+   "gain": 0.55
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_marimba_up",
+   "at": "phrase:11",
+   "gain": 0.35
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_page",
+   "at": "phrase:12-0.15",
+   "gain": 0.6
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_rocket_swish",
+   "at": "phrase:12+0.3",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "word:12:hires",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_twinkle",
+   "at": "word:12:station",
+   "gain": 0.35,
+   "trim": [
+    0,
+    1.2
+   ]
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_boing",
+   "at": "phrase:13-0.15",
+   "gain": 0.35
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_rocket_swish",
+   "at": "phrase:13",
+   "gain": 0.4,
+   "pitch": 0.8
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "word:13:themselves",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_coins",
+   "at": "word:13:richest",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_twinkle",
+   "at": "word:13:richest+0.1",
+   "gain": 0.35,
+   "trim": [
+    0,
+    1.2
+   ]
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_slideup",
+   "at": "phrase:14-0.15",
+   "gain": 0.3
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "phrase:14+0.20",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "phrase:14+0.35",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "phrase:14+0.50",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "phrase:14+0.65",
+   "gain": 0.4
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_twinkle",
+   "at": "word:14:remembers",
+   "gain": 0.35,
+   "trim": [
+    0,
+    1.2
+   ]
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_marimba_hit",
+   "at": "word:14:nobody+0.1",
+   "gain": 0.3,
+   "pitch": 0.8
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_boing",
+   "at": "phrase:15-0.15",
+   "gain": 0.35
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_pop",
+   "at": "word:15:tell",
+   "gain": 0.5
+  },
+  {
+   "type": "sfx",
+   "sfx": "s3_marimba_up",
+   "at": "word:15:comments",
+   "gain": 0.45
+  }
+ ]
+}

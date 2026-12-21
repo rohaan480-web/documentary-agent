@@ -1,0 +1,106 @@
+{
+ "echo": 0.0,
+ "music_file": "music/vox_bed.mp3",
+ "music_gain": 0.14,
+ "music": {
+  "groove_in": 0,
+  "breakdown": 11,
+  "back_in": 11,
+  "last": 11
+ },
+ "ambience": null,
+ "cues": [
+  {
+   "type": "sfx",
+   "sfx": "s4_paper",
+   "at": "word:0:pop-0.2",
+   "gain": 0.2
+  },
+  {
+   "type": "sfx",
+   "sfx": "s4_needle",
+   "at": "word:0:same",
+   "gain": 0.14,
+   "trim": [
+    0,
+    1.2
+   ]
+  },
+  {
+   "type": "sfx",
+   "sfx": "s4_line",
+   "at": "word:0:twice-0.05",
+   "gain": 0.15
+  },
+  {
+   "type": "sfx",
+   "sfx": "s4_line2",
+   "at": "word:1:masters-0.05",
+   "gain": 0.15
+  },
+  {
+   "type": "sfx",
+   "sfx": "s4_circle",
+   "at": "word:1:masters+0.3",
+   "gain": 0.14,
+   "trim": [
+    0,
+    1.0
+   ]
+  },
+  {
+   "type": "sfx",
+   "sfx": "s4_card",
+   "at": "phrase:2-0.1",
+   "gain": 0.18
+  },
+  {
+   "type": "sfx",
+   "sfx": "s4_line3",
+   "at": "word:2:owns-0.05",
+   "gain": 0.13
+  },
+  {
+   "type": "sfx",
+   "sfx": "s4_click",
+   "at": "word:2:money",
+   "gain": 0.2
+  },
+  {
+   "type": "sfx",
+   "sfx": "s4_scribble",
+   "at": "word:3:big-0.1",
+   "gain": 0.13
+  },
+  {
+   "type": "sfx",
+   "sfx": "s4_fold",
+   "at": "word:4:bought-0.05",
+   "gain": 0.16
+  },
+  {
+   "type": "sfx",
+   "sfx": "s4_tape",
+   "at": "phrase:5-0.2",
+   "gain": 0.16
+  },
+  {
+   "type": "sfx",
+   "sfx": "s4_swish",
+   "at": "word:6:sold+0.1",
+   "gain": 0.14
+  },
+  {
+   "type": "sfx",
+   "sfx": "s4_lock",
+   "at": "word:7:written+0.1",
+   "gain": 0.17
+  },
+  {
+   "type": "sfx",
+   "sfx": "s4_unlock",
+   "at": "word:10:back",
+   "gain": 0.2
+  }
+ ]
+}
